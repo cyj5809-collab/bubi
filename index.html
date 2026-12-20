@@ -60,6 +60,39 @@ h1.hl em{font-style:normal;color:var(--p)}
 .fd img{position:absolute;left:50%;bottom:6px;width:118px;max-height:112px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(40,60,140,.25));transition:transform .25s}
 .fd:active img{transform:translateX(-50%) scale(1.06)}
 .fd small{display:block;font-size:13px;font-weight:600;opacity:.95;margin-top:4px}
+/* goods */
+.gintro{margin:0 20px 12px;border-radius:24px;padding:16px 18px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#2F5BD8,#5B95FF 60%,#8DBBFF);color:#fff;position:relative;overflow:hidden}
+.gintro b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em}
+.gintro p{font-size:13px;line-height:1.55;margin-top:4px;opacity:.95}
+.gintro .gsym{flex:none;display:flex;flex-direction:column;gap:2px;font-size:20px;line-height:1.15;background:rgba(255,255,255,.18);border-radius:16px;padding:8px 9px}
+.gchips{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}.gchips::-webkit-scrollbar{display:none}
+.gchips .chip[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+.goods{display:flex;gap:10px;overflow-x:auto;padding:0 20px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.goods::-webkit-scrollbar{display:none}
+.gd{flex:none;width:158px;border-radius:22px;padding:10px 10px 12px;text-align:left;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 8px 20px rgba(66,126,255,.10);scroll-snap-align:start;display:flex;flex-direction:column}
+.gd .gim{height:138px;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.gd .gim img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s}
+.gd:active .gim img{transform:scale(1.06)}
+.gim img.ph,.ghero img.ph{mix-blend-mode:multiply}
+.gim img.sq{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.gim .gtag{position:absolute;left:8px;top:8px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.92);color:var(--p)}
+.gd b{display:block;font-size:14.5px;font-weight:800;margin-top:9px;line-height:1.3}
+.gd small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}
+.gd .gwith{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--p)}
+.ghero{margin:12px 20px 0;border-radius:28px;padding:20px;display:flex;flex-direction:column;align-items:center;min-height:320px;position:relative;overflow:hidden;color:var(--ink)}
+.ghero>div{align-self:flex-start}
+.ghero small{font-size:13px;font-weight:800;color:var(--p)}
+.ghero h1{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.ghero .gbig{margin-top:auto;padding-top:14px;width:100%;display:flex;justify-content:center}
+.ghero .gbig img{max-width:min(320px,90%);max-height:300px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(30,50,120,.18))}
+.ghero .gbig img.sq{border-radius:14px;max-width:min(280px,82%)}
+.ghero .gbig img.ph{filter:none;max-width:100%}
+.gwithc{margin:12px 20px 0;border-radius:22px;padding:16px}
+.gwithc h3{font-size:16px;font-weight:900;color:#fff}
+.gwithc .rgo{background:#fff}
+.gwithc p{font-size:15px;line-height:1.65;margin-top:6px}
+.gwithc .rgo{margin-top:10px}
+.grel{display:flex;gap:10px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none}.grel::-webkit-scrollbar{display:none}
+.grel .gd{width:132px}.grel .gd .gim{height:108px}
 /* map */
 .mapwrap{position:relative;margin:12px 0 0}
 .mapv{height:52vh;min-height:340px;overflow:auto;position:relative;cursor:grab;scrollbar-width:none;touch-action:pan-x pan-y}
@@ -170,8 +203,8 @@ th{color:var(--sub);font-weight:600}
 .rs b{display:block;font-size:16px;font-weight:800}
 .rs small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 .rs p{font-size:14px;margin-top:6px;line-height:1.5}
-.rs .rgo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px 5px 5px;border-radius:20px;background:#EEF3FF;color:var(--p);font-size:13px;font-weight:800}
-.rs .rgo img{width:28px;height:28px;object-fit:contain}
+.rs .rgo,.gwithc .rgo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px 5px 5px;border-radius:20px;background:#EEF3FF;color:var(--p);font-size:13px;font-weight:800}
+.rs .rgo img,.gwithc .rgo img{width:28px;height:28px;object-fit:contain}
 /* stats detail */
 #statsBody [data-st]{cursor:pointer;position:relative;transition:transform .2s}
 #statsBody [data-st]:active{transform:scale(.98)}
@@ -249,6 +282,10 @@ nav.tab .pill.jelly{animation:jelly .55s ease}
     <div class="wk glass" id="week"></div>
     <div class="sec"><h2 data-t="foodTitle">부산에서 꼭 먹을 것</h2><small data-t="foodSub">관광소비 1위 식음료</small></div>
     <div class="foods" id="foods"></div>
+    <div class="sec"><h2 data-t="goodsTitle">Running Busan 굿즈</h2><small data-t="goodsSub">팀 BU:BI 디자인</small></div>
+    <div class="gintro" id="gIntro"></div>
+    <div class="gchips" id="gChips"></div>
+    <div class="goods" id="goods"></div>
   </section>
 
   <section class="view" id="v-map">
@@ -286,7 +323,7 @@ nav.tab .pill.jelly{animation:jelly .55s ease}
 {
 const W=2388,H=1668;
 const T={
- week:['이번 주 날씨','This week'],foodTitle:['부산에서 꼭 먹을 것','Must-eat in Busan'],foodSub:['관광소비 1위 식음료','Food is #1 in spending'],
+ week:['이번 주 날씨','This week'],foodTitle:['부산에서 꼭 먹을 것','Must-eat in Busan'],foodSub:['관광소비 1위 식음료','Food is #1 in spending'],goodsTitle:['Running Busan 굿즈','Running Busan goods'],goodsSub:['팀 BU:BI 디자인','Designed by team BU:BI'],
  tHome:['홈','Home'],tMap:['지도','Map'],tCourse:['코스','Course'],tStats:['통계','Data'],
  all:['전체','All'],visitors:['2024 방문객','2024 visitors'],yoy:['전년 대비','vs 2023'],rank:['방문객 순위','Rank'],
  add:['+ 담기','+ Add'],added:['담김 ✓','Added ✓'],near:['근처 맛집','Nearby eats'],nearPlaces:['가까운 관광지','Nearby spots'],
@@ -372,8 +409,20 @@ function home(){
  const dn=S.lang==='ko'?['일','월','화','수','목','금','토']:['Su','Mo','Tu','We','Th','Fr','Sa'];
  $('week').innerHTML=WX.days.map((d,i)=>`<div class="d${i?'':' on'}">${dn[d.date.getDay()]}<b>${d.date.getDate()}</b><i>${WXI[d.code]||'⛅'}</i>${d.max}°</div>`).join('');
  $('foods').innerHTML=FOODS.map(f=>`<button class="fd" data-food="${f.id}" style="background:linear-gradient(160deg,${f.bg})"><span>${esc(L(f.n))}</span><small>${esc(L(f.k))}</small><img src="img/food/${f.id}.webp" alt=""></button>`).join('');
+ $('gIntro').innerHTML=S.lang==='ko'?`<span class="gsym" aria-hidden="true">🌺<br>🐟<br>🕊️</span><div><b>부산을 누비는 여행, 같이 어때요?</b><p>동백꽃·고등어·갈매기와 바다, 랜드마크를 일러스트와 타이포로 담았어요. 부산 곳곳을 달리는 ‘Running Busan’ 굿즈예요.</p></div>`:`<span class="gsym" aria-hidden="true">🌺<br>🐟<br>🕊️</span><div><b>Run around Busan with us?</b><p>Camellias, mackerel, gulls, the sea and city landmarks, drawn as illustration and type: goods made for “Running Busan”.</p></div>`;
+ goodsList();
  foodDetail();
 }
+function goodsList(anim){
+ const ko=S.lang==='ko';S.gcat=S.gcat||'all';
+ $('gChips').innerHTML=[['all',['전체','All']],...Object.entries(GCAT)].map(([k,v])=>`<button class="chip" data-gcat="${k}" aria-pressed="${S.gcat===k}">${esc(ko?v[0]:v[1])}</button>`).join('');
+ const list=GOODS.filter(g=>S.gcat==='all'||g.c===S.gcat);
+ $('goods').innerHTML=list.map(g=>gCard(g)).join('');
+ if(anim&&!RM){$('goods').scrollLeft=0;play(qa('#goods>*'),'rise',0,.04,6)}
+}
+function gImg(g){return `<img src="img/goods/${g.id}.webp" alt="" class="${g.ph?'ph':''}${g.c==='ban'?' sq':''}" loading="lazy">`}
+function gCard(g){const ko=S.lang==='ko',p=g.p&&byId[g.p];
+ return `<button class="gd" data-goods="${g.id}"><span class="gim" style="background:${g.bg}">${gImg(g)}<span class="gtag">${esc(ko?GCAT[g.c][0]:GCAT[g.c][1])}</span></span><b>${esc(ko?g.n[0]:g.n[1])}</b><small>${esc(ko?g.m[0]:g.m[1])}</small><span class="gwith">${p?(ko?'📍 '+L(p.n)+'에서 같이 어때요?':'📍 Wear it at '+L(p.n)):(ko?'📍 부산 어디서든!':'📍 Anywhere in Busan')}</span></button>`}
 
 function cats(){
  $('cats').innerHTML=[['all',T.all],...Object.entries(CAT)].map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${S.cat===k}">${esc(L(v))}</button>`).join('');
@@ -482,6 +531,67 @@ function statsView(){
  [...$('statsBody').children].filter(e=>e.matches('.darkc,.qa')).forEach((e,i)=>{e.dataset.st=ST_KEYS[i];e.setAttribute('role','button');e.tabIndex=0;e.insertAdjacentHTML('beforeend',`<span class="more">${more}</span>`)});
  stDetail();
 }
+/* goods */
+const GCAT={tee:['티셔츠','T-shirts'],wind:['바람막이','Windbreakers'],cap:['모자','Caps'],ban:['반다나','Bandanas'],tum:['텀블러','Tumblers'],bag:['쇼핑백','Shopping bag']};
+const GB={w:'linear-gradient(160deg,#EAF1FF,#F7FAFF)',b:'linear-gradient(160deg,#DCE8FF,#EEF4FF)',c:'linear-gradient(160deg,#FFE7E0,#FFF6F2)',s:'linear-gradient(160deg,#E6E8EE,#F3F4F7)'};
+const GOODS=[
+ {id:'tee1',c:'tee',p:'bosu',bg:GB.w,n:['보수동 책방골목 티','Bosu-dong Book Alley tee'],m:['책이 쌓인 골목을 펜 드로잉으로','Pen drawing of the book alley'],
+  w:['헌책 냄새 나는 골목을 걷는 날, 골목이 그려진 티를 입고 그 앞에서 사진 한 장 같이 어때요?','Walking the old book alley? Wear the alley itself and take a photo right there.']},
+ {id:'tee2',c:'tee',p:'blueline',bg:GB.w,n:['청사포 티','Cheongsapo tee'],m:['청사포 포구와 등대 풍경','Cheongsapo harbour and lighthouses'],
+  w:['해변열차를 타고 청사포에 내려, 빨간·하얀 등대를 배경으로 같이 어때요?','Ride the Sky Capsule to Cheongsapo and pose with its red and white lighthouses.']},
+ {id:'tee3',c:'tee',p:null,bg:GB.b,n:['Anywhere Busan 블랙 티','Anywhere Busan black tee'],m:['붓글씨 타이포와 갈매기','Brush lettering with a gull'],
+  w:['코스 어디에나 어울리는 기본 티예요. 바다든 시장이든, 부산 어디서든 같이 어때요?','Our everyday tee: beach or market, it goes anywhere in Busan.']},
+ {id:'tee4',c:'tee',p:'haeundae',bg:GB.w,n:['해운대 티','Haeundae tee'],m:['해운대 바다와 빌딩 숲 컬러 그래픽','Colour graphic of Haeundae\'s beach and skyline'],
+  w:['해운대 백사장을 달리는 아침, 그 바다가 담긴 티로 같이 어때요?','A morning run on Haeundae sand, in a tee printed with that very beach.']},
+ {id:'tee5',c:'tee',p:'gamcheon',bg:GB.w,n:['감천문화마을 티','Gamcheon Culture Village tee'],m:['알록달록 계단식 마을 일러스트','Colourful hillside-village illustration'],
+  w:['파스텔 지붕 사이를 오르내리며, 마을을 닮은 티로 같이 어때요?','Climb the pastel stairways in a tee that looks just like the village.']},
+ {id:'wind1',c:'wind',p:'taejongdae',ph:1,bg:GB.s,n:['BUSAN 고등어 바람막이 · 화이트','BUSAN mackerel windbreaker · white'],m:['등판에 고등어 BUSAN 로고','Mackerel BUSAN logo on the back'],
+  w:['절벽 위로 바닷바람이 센 태종대에서 가볍게 걸치기 같이 어때요?','Taejongdae\'s clifftop wind is strong: throw this on and keep walking.']},
+ {id:'wind2',c:'wind',p:'oryukdo',ph:1,bg:GB.s,n:['Anywhere Busan 바람막이 · 화이트','Anywhere Busan windbreaker · white'],m:['등판 가득 붓글씨 타이포','Big brush lettering on the back'],
+  w:['오륙도 스카이워크 끝, 바다를 등지고 뒤판 레터링이 보이게 한 컷 같이 어때요?','At the end of the Oryukdo Skywalk, turn your back to the camera and show the lettering.']},
+ {id:'wind3',c:'wind',p:'dadaepo',ph:1,bg:GB.s,n:['BUSAN 고등어 바람막이 · 블랙','BUSAN mackerel windbreaker · black'],m:['블랙 위에 선명한 블루 로고','Bold blue logo on black'],
+  w:['해 질 녘 다대포 바람이 차가워질 때, 노을 앞에서 같이 어때요?','When the Dadaepo breeze turns cool at sunset, zip up and watch the sky.']},
+ {id:'wind4',c:'wind',p:'blueline',ph:1,bg:GB.s,n:['Anywhere Busan 바람막이 · 블랙','Anywhere Busan windbreaker · black'],m:['화이트 붓글씨가 돋보이는 블랙','White brush lettering on black'],
+  w:['해변열차 창가에 앉아 바다 따라 달리는 날, 같이 어때요?','For a seaside ride on the Haeundae Blueline Park train.']},
+ {id:'cap1',c:'cap',p:'jagalchi',ph:1,bg:GB.s,n:['Anywhere Busan 캡 · 고등어','Anywhere Busan cap · mackerel'],m:['동백꽃 자수, 옆면에 작은 고등어','Camellia embroidery, a small mackerel on the side'],
+  w:['고등어가 가득한 자갈치 시장 구경에, 옆면 고등어 자수 캡 같이 어때요?','Browsing the fish at Jagalchi? The little mackerel on the side fits right in.']},
+ {id:'cap2',c:'cap',p:'gwangalli',ph:1,bg:GB.s,n:['Anywhere Busan 캡 · 갈매기','Anywhere Busan cap · gull'],m:['동백꽃 자수, 옆면에 작은 갈매기','Camellia embroidery, a small gull on the side'],
+  w:['갈매기 나는 광안리 해변 산책에 햇빛 가리개로 같이 어때요?','Shade for a stroll on Gwangalli beach, where the gulls fly.']},
+ {id:'ban5',c:'ban',p:'dongbaek',bg:GB.w,n:['동백과 갈매기 반다나','Camellia & gull bandana'],m:['네이비 위 동백꽃·갈매기·고등어','Camellia, gulls and mackerel on navy'],
+  w:['동백섬 산책로를 걸을 때 목에 두르거나 가방에 묶어 같이 어때요?','Tie it round your neck or bag for the Dongbaekseom walk.']},
+ {id:'ban3',c:'ban',p:'huinnyeoul',bg:GB.w,n:['바다 마을 반다나 · 블루','Seaside village bandana · blue'],m:['언덕 위 마을과 해·갈매기·물결','Hilltop village, sun, gulls and waves'],
+  w:['바다 위 하얀 골목 흰여울마을과 꼭 닮은 반다나, 같이 어때요?','It looks just like Huinnyeoul\'s white lanes above the sea.']},
+ {id:'ban2',c:'ban',p:'gamcheon',bg:GB.w,n:['바다 마을 반다나 · 브라운','Seaside village bandana · brown'],m:['따뜻한 브라운 톤의 마을 패턴','The village pattern in warm brown'],
+  w:['감천마을 골목 사진에 따뜻한 포인트로 같이 어때요?','A warm accent for your Gamcheon alley photos.']},
+ {id:'ban1',c:'ban',p:'dadaepo',bg:GB.w,n:['기하학 반다나 · 오렌지','Geometric bandana · orange'],m:['부산 풍경을 조각낸 만화경 패턴','Kaleidoscope of Busan scenes'],
+  w:['노을빛 오렌지라 다대포 해넘이와 찰떡이에요. 같이 어때요?','Sunset orange: made for the Dadaepo sundown.']},
+ {id:'ban6',c:'ban',p:'oryukdo',bg:GB.w,n:['기하학 반다나 · 블루','Geometric bandana · blue'],m:['파란 바다색 만화경 패턴','Kaleidoscope pattern in sea blue'],
+  w:['쪽빛 바다가 펼쳐지는 오륙도에서 바다색 반다나 같이 어때요?','Sea-blue, for the deep blue waters off Oryukdo.']},
+ {id:'tum1',c:'tum',p:'jagalchi',bg:GB.c,n:['고등어와 동백 텀블러','Mackerel & camellia tumbler'],m:['부산 시어 고등어와 시화 동백꽃','Busan\'s city fish and city flower'],
+  w:['시장 구경하며 시원한 음료 한 잔, 자갈치에서 같이 어때요?','A cold drink while you wander Jagalchi market.']},
+ {id:'tum2',c:'tum',p:'haeundae',bg:GB.w,n:['갈매기 텀블러','Seagull tumbler'],m:['날아오르는 갈매기 패턴','A flock of flying gulls'],
+  w:['해운대 바닷가를 걷다 갈매기를 만나면, 텀블러 들고 같이 어때요?','Meet the real gulls on Haeundae beach, tumbler in hand.']},
+ {id:'tum3',c:'tum',p:'tower',bg:GB.w,n:['부산타워 텀블러','Busan Tower tumbler'],m:['부산타워와 동백 일러스트','Busan Tower with camellias'],
+  w:['용두산공원 계단을 오르기 전 물 한 모금, 같이 어때요?','A sip before the climb up to Yongdusan Park.']},
+ {id:'tum4',c:'tum',p:'gukje',bg:GB.b,n:['시장 풍경 텀블러','Market scene tumbler'],m:['노을 진 시장과 사람들 그림','A market at golden hour'],
+  w:['북적이는 국제시장 골목 탐방에 든든한 짝꿍으로 같이 어때요?','A trusty companion for the busy lanes of Gukje Market.']},
+ {id:'bag',c:'bag',p:'gukje',ph:1,bg:GB.s,n:['BUSAN 쇼핑백','BUSAN shopping bag'],m:['블루 기하학 패턴 쇼핑백','Blue geometric-pattern bag'],
+  w:['국제시장·깡통시장에서 산 것들 담아 오기, 같이 어때요?','Carry home your finds from Gukje and Kkangtong markets.']}
+];
+const GBY=Object.fromEntries(GOODS.map(g=>[g.id,g]));
+function goodsDetail(el,g){
+ const ko=S.lang==='ko',L2=a=>ko?a[0]:a[1],p=g.p&&byId[g.p];
+ const rel=GOODS.filter(x=>x.id!==g.id&&(x.p===g.p||x.c===g.c)).slice(0,4);
+ const more=rel.length<4?GOODS.filter(x=>x.c!==g.c&&!rel.includes(x)&&x.id!==g.id).slice(0,4-rel.length):[];
+ el.innerHTML=`<div class="dtop"><button class="dback glass" data-fdclose aria-label="${ko?'뒤로':'Back'}">‹</button><span>Running Busan</span></div>
+ <div class="ghero" style="background:${g.bg}"><div><small>${L2(GCAT[g.c])}</small><h1>${esc(L2(g.n))}</h1></div><div class="gbig">${gImg(g)}</div></div>
+ <div class="qa glass dexp"><h3><i>i</i>${ko?'디자인 모티브':'Design motif'}</h3><p>${esc(L2(g.m))}. ${ko?'부산의 상징(동백꽃·고등어·갈매기)과 자연경관, 랜드마크를 모티브로 팀 BU:BI가 디자인했어요.':'Designed by team BU:BI around Busan\'s symbols (camellia, mackerel, gull), its scenery and landmarks.'}</p></div>
+ <div class="gwithc qa dtip"><h3><i>★</i>${ko?'같이 어때요?':'How about it?'}</h3><p>${esc(L2(g.w))}</p>${p?`<button class="rgo" data-go="${p.id}"><img src="${img(p)}" alt="">${ko?'지도에서 보기':'See on map'} · ${esc(L(p.n))} ›</button>`:''}</div>
+ <div class="sec" style="padding-top:18px"><h2>${ko?'이 굿즈와 같이 어때요?':'Goes well with'}</h2></div>
+ <div class="grel">${[...rel,...more].map(gCard).join('')}</div>`;
+ el.hidden=false;el.scrollTop=0;lockSync();
+ if(!RM){play([el],'sheetup',0,0);play(qa('#fdDetail .ghero,#fdDetail .qa,#fdDetail .grel>*'),'rise',.06,.04,8);const im=el.querySelector('.gbig img');if(im){im.classList.add('popin');im.style.setProperty('--d','.18s')}}
+}
 /* food detail */
 const FOODS=[
  {id:'gukbap',n:['돼지국밥','Dwaeji gukbap'],k:['향토음식','Local soul food'],bg:'#FF9A80,#FFD0C2',
@@ -522,7 +632,9 @@ const FOODS=[
 ];
 const FBY=Object.fromEntries(FOODS.map(f=>[f.id,f]));
 function foodDetail(){
- const el=$('fdDetail');const f=S.view==='home'&&S.fd&&FBY[S.fd];
+ const el=$('fdDetail');
+ if(S.view==='home'&&S.fd&&S.fd.startsWith('g-')&&GBY[S.fd.slice(2)]){goodsDetail(el,GBY[S.fd.slice(2)]);return}
+ const f=S.view==='home'&&S.fd&&FBY[S.fd];
  if(!f){el.hidden=true;lockSync();return}
  const ko=S.lang==='ko',L2=a=>ko?a[0]:a[1];
  el.innerHTML=`<div class="dtop"><button class="dback glass" data-fdclose aria-label="${ko?'뒤로':'Back'}">‹</button><span>${ko?'부산에서 꼭 먹을 것':'Must-eats in Busan'}</span></div>
@@ -633,7 +745,7 @@ function play(els,cls,start,step,max){let k=0;els.forEach(e=>{if(!e)return;e.cla
 const qa=(sel)=>[...document.querySelectorAll(sel)];
 function enter(first){if(RM)return;const v=S.view;const fast=v==='home'||v==='course'||v==='stats',g=fast?.045:.09;let t0=fast?.05:.1;
  qa('#v-'+v+' .hl').forEach(h=>{t0=Math.max(t0,splitWords(h,g)*g+(fast?.08:.2))});
- if(v==='home'){play(qa('#themeCards>*'),'rise',t0,.05);play(qa('#recBan,#v-home .sec,#week,#foods>*'),'rise',t0+.12,.04,8)}
+ if(v==='home'){play(qa('#themeCards>*'),'rise',t0,.05);play(qa('#recBan,#v-home .sec,#week,#foods>*,#gIntro,#gChips,#goods>*'),'rise',t0+.12,.04,8)}
  if(v==='map'){play(qa('#cats>.chip'),'popin',.05,.05);play([$('sheet')],'sheetup',.35,0);const m=$('mapin');m.classList.remove('enter');void m.offsetWidth;qa('#mapin .pin').forEach((p,i)=>p.style.setProperty('--d',(.15+i*.035)+'s'));m.classList.add('enter')}
  if(v==='course'){play(qa('#courseChips>.chip'),'popin',t0-.05,.035);courseEnter(t0+.05)}
  if(v==='stats'){play(qa('#statsBody>*'),'rise',t0,.04,8)}
@@ -668,6 +780,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#recBan')){S.course=$('recBan').dataset.course;go('course');return}
  if(e.target.closest('[data-showroute]')){S.route=courseView.steps;S.sel=S.route[0];go('map');return}
  if(e.target.closest('[data-fdclose]')){if(S._fdPush){S._fdPush=0;history.back()}else go('home');return}
+ const gc=e.target.closest('[data-gcat]');if(gc){S.gcat=gc.dataset.gcat;goodsList(1);return}
+ const gd=e.target.closest('[data-goods]');if(gd){S._fdPush=1;location.hash='home/g-'+gd.dataset.goods;return}
  const fdc=e.target.closest('[data-food]');if(fdc){S._fdPush=1;location.hash='home/'+fdc.dataset.food;return}
  if(e.target.closest('[data-stclose]')){if(history.length>1&&S._stPush){S._stPush=0;history.back()}else go('stats');return}
  const sc=e.target.closest('#statsBody [data-st]');if(sc&&!e.target.closest('a,button,.scroll')){S._stPush=1;location.hash='stats/'+sc.dataset.st;return}
