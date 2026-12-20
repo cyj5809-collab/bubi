@@ -327,9 +327,9 @@ const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 P.forEach(p=>{if(p.v)p.ch=+((p.v[1]-p.v[0])/p.v[0]*100).toFixed(1)});
 const HIDE=['station'];const PV=P.filter(p=>!HIDE.includes(p.id));
 const COURSES=[
- {id:'c1',no:1,n:['원도심 노을 코스','Old Town Sunset Route'],sn:['🌅 원도심 노을','🌅 Old Town Sunset'],rain:1,s:['gukje','tower','jagalchi','bosu','dadaepo'],
-  seg:[['도보 약 10분','Walk ~10 min','약 5분','~5 min'],['도보 약 12분','Walk ~12 min','약 5분','~5 min'],['도보 약 15분','Walk ~15 min','약 7분','~7 min'],['도보+지하철 1호선 약 45분','Walk + Metro Line 1 ~45 min','약 30분','~30 min']],
-  tot:['약 1시간 20분','~1 h 20 min','약 47분','~47 min'],notes:[]},
+ {id:'c1',no:1,n:['원도심 노을 코스','Old Town Sunset Route'],sn:['🌅 원도심 노을','🌅 Old Town Sunset'],rain:1,s:['jagalchi','tower','gukje','bosu','dadaepo'],
+  seg:[['도보 약 12분','Walk ~12 min','약 5분','~5 min'],['도보 약 10분','Walk ~10 min','약 5분','~5 min'],['도보 약 5분','Walk ~5 min','약 3분','~3 min'],['도보+지하철 1호선 약 45분','Walk + Metro Line 1 ~45 min','약 30분','~30 min']],
+  tot:['약 1시간 12분','~1 h 12 min','약 43분','~43 min'],notes:[]},
  {id:'c2',no:2,n:['동부 해안 드라이브 코스','East Coast Seaside Route'],sn:['🌊 동부 해안','🌊 East Coast'],sun:1,s:['haedong','songjeong','blueline','haeundae','dongbaek','gwangalli'],
   seg:[['버스 약 20분','Bus ~20 min','약 10분','~10 min'],['버스 약 25분','Bus ~25 min','약 15분','~15 min'],['도보 약 20분','Walk ~20 min','약 7분','~7 min'],['도보 약 10분','Walk ~10 min','약 5분','~5 min'],['도보+지하철 2호선 약 30분','Walk + Metro Line 2 ~30 min','약 15분','~15 min']],
   tot:['약 1시간 45분','~1 h 45 min','약 52분','~52 min'],notes:[['블루라인파크 해변열차(유료)를 이용하면 미포~송정 구간은 약 35분입니다.','By the paid Blueline Park beach train, Mipo–Songjeong takes about 35 min.']]},
