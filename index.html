@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BU:BI 부산 관광 가이드</title>
+<meta name="claude:search" content="부산 관광 정보 웹앱 BU:BI. 일러스트 관광 지도에서 관광지를 눌러 방문객 통계와 근처 맛집을 보고, 추천 코스를 고르거나 직접 담아 나만의 코스를 만든다. 하늘색 그라데이션과 유리 카드, 리퀴드 글라스 하단 탭바의 모바일 앱 스타일이며 한국어와 영어를 전환할 수 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--p:#427EFF;--s1:#54A0F8;--s2:#95CFFF;--s3:#DAE6FF;--dark:#2F3647;--ink:#1E2640;--sub:#6E7891;--coral:#FF7A5C;--line:rgba(66,126,255,.12)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%}
+body{font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);overflow-x:clip;
+ background:radial-gradient(ellipse 120% 40% at 50% 110%,#fff 0,#EEF3FF 60%,rgba(238,243,255,0) 61%),linear-gradient(180deg,#5D8FFF 0%,#8DB2FF 35%,#C9DAFF 70%,#EEF3FF 100%) fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.backdrop{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.backdrop b{position:absolute;left:0;right:0;top:3vh;text-align:center;font-size:min(26vw,340px);font-weight:900;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,rgba(255,255,255,.85) 10%,rgba(190,215,255,.55) 38%,rgba(120,160,255,.35) 70%,rgba(255,255,255,.7) 100%);box-shadow:inset -6px -10px 24px rgba(66,126,255,.35),inset 6px 6px 16px rgba(255,255,255,.8),0 16px 40px rgba(66,126,255,.25)}
+.app{position:relative;max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#D9E6FF 0%,#EEF4FF 40%,#F7FAFF 100%);box-shadow:0 30px 80px rgba(40,80,200,.25);padding-bottom:110px}
+@media(min-width:700px){.app{margin:28px auto;min-height:calc(100vh - 56px);border-radius:40px;overflow:hidden}}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(66,126,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 0}
+header.top img{height:42px;filter:drop-shadow(0 2px 3px rgba(40,90,220,.5))}
+.lang{display:flex;border-radius:22px;padding:3px}
+.lang button{padding:8px 12px;border-radius:18px;font-size:13px;font-weight:800;color:var(--sub);min-height:36px}
+.lang button[aria-pressed=true]{background:var(--p);color:#fff}
+h1.hl{padding:16px 20px 0;font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+h1.hl em{font-style:normal;color:var(--p)}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:22px 20px 10px}
+.sec h2{font-size:17px;font-weight:800}
+.sec small{font-size:13px;color:var(--sub)}
+.view{display:none}.view.on{display:block}
+.up{color:var(--coral);font-weight:800}.down{color:#3E6FE0;font-weight:800}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 20px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:16px;padding:8px 13px;font-size:13px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.88);border:1px solid #fff;min-height:36px}
+.chip[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+/* home */
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 20px 6px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.tc{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:none;width:68%;max-width:260px;height:290px;border-radius:28px;scroll-snap-align:start;position:relative;overflow:hidden;padding:16px;text-align:center;border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(66,126,255,.2);color:#fff}
+.tc h3{font-size:21px;font-weight:800;text-shadow:0 2px 8px rgba(30,60,160,.25)}
+.tc .pl{display:inline-block;margin-top:6px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);font-size:13px;font-weight:700;padding:4px 12px;border-radius:12px}
+.tc img{position:absolute;left:50%;transform:translateX(-50%);bottom:48px;width:72%;filter:drop-shadow(0 14px 14px rgba(40,80,200,.3))}
+.tc .st{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:center;gap:6px}
+.tc .st span{background:rgba(255,255,255,.9);color:var(--ink);border-radius:10px;padding:4px 9px;font-size:13px;font-weight:800}
+.ban{display:flex;width:calc(100% - 40px);margin:14px 20px 0;border-radius:22px;padding:14px 16px;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#5B95FF,#A7C8FF);color:#fff;box-shadow:0 10px 22px rgba(66,126,255,.28);text-align:left}
+.ban b{font-size:16px;display:block}.ban span{font-size:13px;opacity:.95}
+.ban .orb{position:relative;width:40px;height:40px;flex:none}
+.wk{margin:0 20px;border-radius:22px;display:flex;justify-content:space-between;padding:10px}
+.d{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--sub);font-weight:600;width:13.5%;padding:6px 0;border-radius:14px}
+.d b{font-size:15px;color:var(--ink)}.d i{font-style:normal;font-size:16px;line-height:1.2}
+.d.on{background:var(--p);color:#DDE8FF}.d.on b{color:#fff}
+.note{font-size:13px;color:var(--sub);padding:8px 20px 0}
+.foods{display:flex;gap:10px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none}
+.foods::-webkit-scrollbar{display:none}
+.fd{flex:none;width:156px;height:200px;border-radius:22px;padding:14px;color:#fff;font-weight:800;font-size:15px;line-height:1.3;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;font-family:inherit}
+.fd>span{display:block}
+.fd img{position:absolute;left:50%;bottom:6px;width:118px;max-height:112px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(40,60,140,.25));transition:transform .25s}
+.fd:active img{transform:translateX(-50%) scale(1.06)}
+.fd small{display:block;font-size:13px;font-weight:600;opacity:.95;margin-top:4px}
+/* map */
+.mapwrap{position:relative;margin:12px 0 0}
+.mapv{height:52vh;min-height:340px;overflow:auto;position:relative;cursor:grab;scrollbar-width:none;touch-action:pan-x pan-y}
+.mapv::-webkit-scrollbar{display:none}
+.mapv.drag{cursor:grabbing}
+.mapin{position:relative}
+.mapin>img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.mapin svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pin i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#BFD4FF 55%,#6E9BFF);border:2px solid #fff;box-shadow:0 4px 10px rgba(66,126,255,.55)}
+.pin.dim{opacity:.25}
+.pin.pic{width:auto;height:auto;border-radius:0;transform:translate(-50%,-50%);transition:transform .2s}
+.pin.pic img{display:block;width:100%;filter:drop-shadow(0 6px 8px rgba(40,60,140,.25))}
+.pin.pic.sel{transform:translate(-50%,-50%) scale(1.18);z-index:3}
+.pin.pic.sel img{filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 8px 14px rgba(255,122,92,.6))}
+.pin.pic.dim{opacity:.35;filter:grayscale(.6)}
+.pin.pic.sel::after{bottom:100%;margin-bottom:6px}
+.pin.sel i{width:24px;height:24px;background:radial-gradient(circle at 32% 28%,#FFE3DB,#FF7A5C);box-shadow:0 0 0 6px rgba(255,122,92,.3),0 6px 14px rgba(255,122,92,.6)}
+.pin.sel::after{content:attr(data-n);position:absolute;bottom:44px;z-index:4;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--dark);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:700;color:var(--p)}
+.mapfade{position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(180deg,rgba(225,235,255,.9),rgba(225,235,255,0));pointer-events:none}
+.sheet{margin:-26px 0 0;position:relative;border-radius:30px 30px 0 0;padding:12px 20px 10px}
+.grab{width:40px;height:5px;border-radius:3px;background:#C9D6F2;margin:0 auto 12px}
+.det{display:flex;gap:14px;align-items:center}
+.thumb{width:76px;height:76px;border-radius:24px;object-fit:contain;padding:6px;background:radial-gradient(circle at 35% 30%,#fff,#DCE8FF 70%);flex:none;border:2px solid #fff;box-shadow:0 8px 16px rgba(66,126,255,.2)}
+.det h3{font-size:20px;font-weight:800;line-height:1.25}
+.det .k{font-size:13px;color:var(--p);font-weight:700}
+.det p{font-size:14px;color:var(--sub);margin-top:2px}
+.stat3{display:flex;gap:8px;margin-top:14px}
+.stat3 div{flex:1;background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:16px;padding:10px 12px}
+.stat3 small{display:block;font-size:12px;color:var(--sub)}.stat3 b{font-size:16px}
+.add{margin-left:auto;flex:none;font-size:13px;font-weight:800;border-radius:14px;padding:10px 14px;background:var(--s3);color:var(--p);min-height:40px}
+.add[aria-pressed=true]{background:var(--p);color:#fff}
+.li{display:flex;align-items:center;gap:12px;width:100%;padding:10px;margin-top:8px;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid #fff;text-align:left}
+.av{width:46px;height:46px;border-radius:50%;object-fit:contain;padding:4px;background:radial-gradient(circle at 35% 30%,#fff,#DCE8FF 70%);flex:none;border:2px solid #fff}
+.li b{display:block;font-size:15px}.li small{font-size:13px;color:var(--sub)}
+.fi{width:40px;height:40px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#FFC9B9,#FF9A80);color:#fff;font-weight:800;font-size:15px}
+/* course */
+.rc{margin:14px 20px 0;border-radius:28px;overflow:hidden;position:relative;border:1px solid #fff;box-shadow:0 14px 30px rgba(66,126,255,.2);background:#EEF2FB}
+.rc svg{display:block;width:100%;height:230px}
+.rc .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(91,149,255,.3),rgba(91,149,255,0) 40%,rgba(47,54,71,0) 55%,rgba(47,54,71,.75));pointer-events:none}
+.rc .hd{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;color:#fff;font-size:13px;font-weight:700}
+.rc .hd span{background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.7);padding:4px 10px;border-radius:12px}
+.rc .ov{position:absolute;left:16px;right:16px;bottom:12px;color:#fff;display:flex;gap:22px}
+.rc .ov b{font-size:26px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.rc .ov small{font-size:12px;opacity:.9}
+.steps{margin:12px 20px 0;border-radius:24px;padding:4px 14px}
+.stp{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.stp:last-child{border:0}
+.stp .k{width:28px;height:28px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;background:radial-gradient(circle at 35% 30%,#8DB6FF,#427EFF)}
+.stp:first-child .k{background:radial-gradient(circle at 35% 30%,#FFB5A3,#FF7A5C)}
+.stp b{display:block;font-size:15px}.stp small{font-size:13px;color:var(--sub)}
+.stp .tm{margin-left:auto;font-size:13px;font-weight:800;color:var(--p);background:var(--s3);padding:4px 9px;border-radius:10px;flex:none}
+.stp .rm{margin-left:auto;font-size:13px;font-weight:700;color:var(--sub);padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.8)}
+.seg{display:flex;gap:8px;padding:2px 0 8px 40px;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line)}
+.seg span{background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:10px;padding:3px 8px}
+.stp:has(+.seg){border-bottom:0}
+.tot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px -14px -4px;padding:12px 14px;background:linear-gradient(100deg,#427EFF,#54A0F8);color:#fff;border-radius:0 0 24px 24px;font-size:14px;font-weight:800}
+.tot span:first-child{flex:1}
+.cnotes{list-style:none;margin:10px 22px 0;font-size:13px;color:var(--sub)}
+.cnotes li::before{content:'※ '}
+.cta{display:block;width:calc(100% - 40px);margin:14px 20px 0;height:54px;border-radius:18px;background:var(--p);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 20px rgba(66,126,255,.35)}
+.empty{margin:14px 20px 0;border-radius:24px;padding:28px 20px;text-align:center;color:var(--sub);font-size:15px}
+/* stats */
+.darkc{margin:14px 20px 0;border-radius:26px;background:var(--dark);color:#fff;padding:18px;position:relative;overflow:hidden;min-height:230px}
+.darkc .no{display:inline-block;background:var(--p);font-size:12px;font-weight:800;border-radius:10px;padding:2px 9px}
+.darkc p{font-size:15px;font-weight:600;line-height:1.45;margin-top:8px;max-width:52%}
+.darkc p b{color:var(--s2)}
+.bc{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;text-align:center;line-height:1.15}
+.bc small{font-size:11px;font-weight:600;opacity:.9}
+.qa{margin:12px 20px 0;border-radius:22px;padding:16px}
+.qa h3{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:800;line-height:1.4;margin-bottom:10px}
+.qa h3 i{font-style:normal;width:22px;height:22px;border-radius:7px;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--p);color:#fff}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;align-items:center;gap:8px;margin:7px 0;font-size:13px;font-weight:700}
+.bar .tr{height:10px;border-radius:5px;background:var(--s3);overflow:hidden}
+.bar .tr span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#427EFF,#95CFFF)}
+.bar .tr.c span{background:linear-gradient(90deg,#FF7A5C,#FFB5A3)}
+.bar .v{color:var(--sub);font-size:13px;text-align:right;white-space:nowrap}
+.pm{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;align-items:center;gap:8px;margin:8px 0;font-size:13px;font-weight:700}
+.pm .ax{position:relative;height:12px;background:linear-gradient(90deg,transparent calc(50% - 1px),#C9D6F2 calc(50% - 1px),#C9D6F2 calc(50% + 1px),transparent calc(50% + 1px))}
+.pm .ax span{position:absolute;top:1px;height:10px;border-radius:5px}
+.rank{list-style:none;counter-reset:r}
+.rank li{counter-increment:r;display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rank li:last-child{border:0}
+.rank li::before{content:counter(r);flex:none;width:22px;height:22px;border-radius:50%;background:var(--s3);color:var(--p);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rank li b{font-weight:800}.rank li small{color:var(--sub);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:600}
+.ins{list-style:none}
+.ins li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ins li:last-child{border:0}
+.ins b{display:block;font-size:15px}
+.src{font-size:13px;color:var(--sub);padding:14px 20px 0}
+/* food detail */
+.fdhero{margin:12px 20px 0;border-radius:28px;padding:20px;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:300px;position:relative;overflow:hidden}
+.fdhero>div{align-self:flex-start}
+.fdhero small{font-size:13px;font-weight:700;opacity:.95}
+.fdhero h1{font-size:30px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.fdhero img{width:min(300px,78%);margin-top:auto;filter:drop-shadow(0 14px 18px rgba(30,50,120,.3))}
+.rlist{display:grid;gap:10px;padding:10px 20px 0}
+.rs{display:flex;gap:12px;border-radius:22px;padding:14px}
+.rs .rk{flex:none;width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.rs .rt{flex:1;min-width:0}
+.rs b{display:block;font-size:16px;font-weight:800}
+.rs small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.rs p{font-size:14px;margin-top:6px;line-height:1.5}
+.rs .rgo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px 5px 5px;border-radius:20px;background:#EEF3FF;color:var(--p);font-size:13px;font-weight:800}
+.rs .rgo img{width:28px;height:28px;object-fit:contain}
+/* stats detail */
+#statsBody [data-st]{cursor:pointer;position:relative;transition:transform .2s}
+#statsBody [data-st]:active{transform:scale(.98)}
+#statsBody .more{display:block;text-align:right;font-size:13px;font-weight:800;color:var(--p);margin-top:10px}
+#statsBody .darkc .more{position:absolute;left:18px;bottom:14px;color:#9EC3FF}
+.stdet{position:fixed;inset:0;z-index:30;overflow-y:auto;background:linear-gradient(180deg,#E6EEFF,#F4F8FF 40%,#fff);padding-bottom:120px}
+.stdet>*{max-width:480px;margin-left:auto;margin-right:auto}
+.stdet .dtop{display:flex;align-items:center;gap:10px;padding:12px 20px 10px;background:rgba(232,240,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px;font-weight:700;color:var(--sub);position:sticky;top:0;z-index:2}
+.stdet .dback{width:42px;height:42px;border-radius:50%;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--ink,#1B2236)}
+.stdet .bigs{display:flex;gap:8px;padding:14px 20px 0;overflow-x:auto}
+.stdet .bg{flex:1;min-width:104px;border-radius:20px;padding:14px}
+.stdet .bg b{display:block;font-size:24px;font-weight:900;color:#FF7A5C;letter-spacing:-.02em}
+.stdet .bg b.down{color:var(--p)}
+.stdet .bg small{font-size:12px;color:var(--sub);font-weight:600}
+.stdet .dchart.darkc{min-height:230px}
+.stdet .dexp p{font-size:15px;line-height:1.7;margin:0 0 10px}
+.stdet .dexp p:last-child{margin:0}
+.stdet .dtip{background:linear-gradient(135deg,#427EFF,#7FA9FF);color:#fff}
+.stdet .dtip h3 i{background:#fff;color:var(--p)}
+.stdet .dtip p{font-size:15px;line-height:1.6}
+.stdet .dgo{display:grid;gap:8px;margin-top:12px}
+.stdet .dgo .li{background:rgba(255,255,255,.95);color:#1B2236;border-radius:16px;padding:8px}
+.stdet .pm.w{grid-template-columns:7.2em minmax(0,1fr) 5.4em}
+.stdet .v2{font-size:12px;font-weight:800;text-align:right;white-space:nowrap}
+body.lock{overflow:hidden}
+/* liquid glass nav */
+nav.tab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));height:70px;border-radius:35px;z-index:20;display:flex;justify-content:space-around;align-items:center;padding:0 6px;color:#3B4563;
+ background:linear-gradient(135deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 45%,rgba(220,232,255,.22) 100%);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid rgba(255,255,255,.75);
+ box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(66,126,255,.10),inset 0 8px 14px rgba(255,255,255,.35),0 14px 30px rgba(40,80,200,.22)}
+nav.tab::before{content:'';position:absolute;left:16px;right:16px;top:3px;height:22px;border-radius:30px 30px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+nav.tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:24%;height:58px;border-radius:29px;font-size:12px;font-weight:700;color:inherit;text-decoration:none;position:relative}
+nav.tab svg{width:22px;height:22px}
+nav.tab a[aria-current=page]{color:var(--p);background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(214,228,255,.45));border:1px solid rgba(255,255,255,.9);box-shadow:inset 1px 1px 0 #fff,inset 0 -6px 10px rgba(66,126,255,.14),0 6px 14px rgba(66,126,255,.22)}
+/* motion: word reveal → blocks scale-rise → chips/nav pop, sliding nav pill */
+nav.tab a[aria-current=page]{background:none;border-color:transparent;box-shadow:none}
+nav.tab a{z-index:1;border:1px solid transparent}
+nav.tab .pill{position:absolute;top:5px;left:0;height:58px;border-radius:29px;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(214,228,255,.45));border:1px solid rgba(255,255,255,.9);box-shadow:inset 1px 1px 0 #fff,inset 0 -6px 10px rgba(66,126,255,.14),0 6px 14px rgba(66,126,255,.22);transition:transform .55s cubic-bezier(.3,1.3,.5,1),width .3s;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.wd{display:inline-block;animation:wd .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+#v-home .wd,#v-course .wd,#v-stats .wd{animation-duration:.45s}
+#v-home .rise,#v-course .rise,#v-stats .rise,.stdet .rise{animation-duration:.5s}
+#v-home .popin,#v-course .popin,.stdet .popin{animation-duration:.38s}
+.stdet.sheetup{animation-duration:.45s}
+@keyframes wd{from{opacity:.15;color:#C5CEDF;transform:translateY(.28em)}50%{opacity:1}}
+.rise{animation:rise .75s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.9)}}
+.popin{animation:popin .55s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes popin{from{opacity:0;transform:scale(.55)}}
+.sheetup{animation:sheetup .7s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0s)}
+@keyframes sheetup{from{opacity:0;transform:translateY(70%)}}
+.mapin.enter .pin::after{animation:tipin .45s cubic-bezier(.3,1.4,.5,1) .9s both}
+@keyframes tipin{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.7)}}
+.mapin.enter .pin img{animation:popin .55s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d,0s)}
+nav.tab.enter a{animation:popin .5s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d,0s)}
+nav.tab.enter .pill{animation:popin .5s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d,0s)}
+nav.tab .pill.jelly{animation:jelly .55s ease}
+@keyframes jelly{30%{scale:1.12 .9}60%{scale:.96 1.04}}
+}
+</style>
+</head>
+<body>
+<div class="backdrop"><b>BUSAN</b><i class="orb" style="width:110px;height:110px;right:6vw;top:30vh"></i><i class="orb" style="width:60px;height:60px;left:8vw;top:62vh"></i><i class="orb" style="width:40px;height:40px;left:30vw;top:14vh"></i></div>
+
+<div class="app">
+  <header class="top">
+    <img src="img/logo.png" alt="BU:BI">
+    <div class="lang glass" role="group" aria-label="Language"><button id="lk" aria-pressed="true">KO</button><button id="le" aria-pressed="false">EN</button></div>
+  </header>
+
+  <section class="view" id="v-home">
+    <h1 class="hl" id="homeHl">부산 여행 가이드</h1>
+    <div class="cards" id="themeCards"></div>
+    <button class="ban" id="recBan"></button>
+    <div class="sec"><h2 data-t="week">이번 주 날씨</h2><small id="wxSrc"></small></div>
+    <div class="wk glass" id="week"></div>
+    <div class="sec"><h2 data-t="foodTitle">부산에서 꼭 먹을 것</h2><small data-t="foodSub">관광소비 1위 식음료</small></div>
+    <div class="foods" id="foods"></div>
+  </section>
+
+  <section class="view" id="v-map">
+    <div class="chips" id="cats" style="padding-top:14px"></div>
+    <div class="mapwrap">
+      <div class="mapv" id="mapv"><div class="mapin" id="mapin"><img src="img/map.jpg" alt="" id="mapimg"><svg id="mapRoute" viewBox="0 0 2388 1668" preserveAspectRatio="none"></svg></div></div>
+      <div class="mapfade"></div>
+      <div class="zoom"><button class="glass" id="zin" aria-label="Zoom in">+</button><button class="glass" id="zout" aria-label="Zoom out">−</button></div>
+    </div>
+    <div class="sheet glass" id="sheet"></div>
+  </section>
+
+  <section class="view" id="v-course">
+    <h1 class="hl" id="courseHl"></h1>
+    <div class="chips" id="courseChips" style="padding-top:12px"></div>
+    <div id="courseBody"></div>
+  </section>
+
+  <section class="view" id="v-stats">
+    <h1 class="hl" id="statsHl"></h1>
+    <div id="statsBody"></div>
+  </section>
+</div>
+<section id="stDetail" class="stdet" hidden aria-label="detail"></section>
+<section id="fdDetail" class="stdet" hidden aria-label="food"></section>
+
+<nav class="tab" id="tab" aria-label="Main"><i class="pill" id="pill" aria-hidden="true"></i>
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg><span data-t="tHome">홈</span></a>
+  <a href="#map" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg><span data-t="tMap">지도</span></a>
+  <a href="#course" data-v="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8h-4a4 4 0 010-8"/></svg><span data-t="tCourse">코스</span></a>
+  <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tStats">통계</span></a>
+</nav>
+
+<script>
+{
+const W=2388,H=1668;
+const T={
+ week:['이번 주 날씨','This week'],foodTitle:['부산에서 꼭 먹을 것','Must-eat in Busan'],foodSub:['관광소비 1위 식음료','Food is #1 in spending'],
+ tHome:['홈','Home'],tMap:['지도','Map'],tCourse:['코스','Course'],tStats:['통계','Data'],
+ all:['전체','All'],visitors:['2024 방문객','2024 visitors'],yoy:['전년 대비','vs 2023'],rank:['방문객 순위','Rank'],
+ add:['+ 담기','+ Add'],added:['담김 ✓','Added ✓'],near:['근처 맛집','Nearby eats'],nearPlaces:['가까운 관광지','Nearby spots'],
+ foodNote:['방문 전 영업시간을 확인하세요','Check opening hours before you go'],
+ pickPlace:['지도에서 장소를 눌러보세요','Tap a place on the map'],allPlaces:['관광지','Places'],
+ myCourse:['내 코스','My course'],showMap:['이 코스 지도에서 보기','Show this course on the map'],
+ emptyCourse:['아직 담은 곳이 없어요. 지도에서 장소를 고르고 "+ 담기"를 눌러보세요.','Nothing added yet. Pick places on the map and tap "+ Add".'],
+ goMap:['지도로 가기','Open the map'],remove:['빼기','Remove'],stops:['방문','Stops'],time:['소요 시간','Duration'],start:['출발','Start'],
+ hours:['시간','h'],places:['곳','stops'],sampleWx:['예시 날씨','Sample forecast'],liveWx:['Open-Meteo 실시간','Live · Open-Meteo'],
+ source:['자료: 한국은행 부산본부, 한국관광 데이터랩 (주요 관광지 42곳, 2023 vs 2024)','Source: Bank of Korea Busan Branch, Korea Tourism Data Lab (42 major sites, 2023 vs 2024)']
+};
+const CAT={sea:['🌊 바다·해변','🌊 Beach & sea'],his:['🏯 역사·문화','🏯 History & culture'],mkt:['🛍 시장·쇼핑','🛍 Markets & shops'],vil:['🏘 마을·골목','🏘 Villages & alleys']};
+const P=[
+ {id:'haedong',n:['해동용궁사','Haedong Yonggungsa'],c:'his',x:1855,y:278,d:['바닷가 바위 위에 세워진 사찰, 일출 명소','Seaside temple on the rocks, famous for sunrise'],ch:-15.2,chn:['기장 해동용궁사·대변항','Gijang Yonggungsa & Daebyeon port'],f:[['기장시장 대게','Gijang Market snow crab','대게·해산물','Crab & seafood'],['대변항 멸치회','Daebyeon anchovy','봄 제철 멸치','Spring anchovy']]},
+ {id:'songjeong',n:['송정해수욕장','Songjeong Beach'],c:'sea',x:1896,y:444,d:['잔잔한 파도로 유명한 서핑 명소','Gentle waves, a favourite surf spot'],f:[['송정 해변 카페','Songjeong beach cafés','오션뷰 카페','Ocean-view cafés']]},
+ {id:'haeundae',n:['해운대해수욕장','Haeundae Beach'],c:'sea',x:1680,y:592,d:['부산 대표 해변, 마린시티 야경','Busan\'s signature beach and Marine City skyline'],v:[5899904,5971507],r:2,f:[['금수복국 해운대본점','Geumsu Bokguk','복국','Pufferfish soup'],['해운대암소갈비집','Haeundae Amso Galbi','소갈비','Beef ribs'],['해목','Haemok','장어덮밥','Eel rice bowl']]},
+ {id:'blueline',n:['블루라인파크','Blueline Park'],c:'sea',x:1853,y:623,d:['미포~송정 해변열차와 스카이캡슐, 굿즈숍 블루스텝','Beach train & sky capsule from Mipo to Songjeong, goods shop Blue Step'],f:[['청사포 조개구이 골목','Cheongsapo grilled clams','조개구이','Grilled shellfish']]},
+ {id:'dongbaek',n:['동백섬 산책로','Dongbaek Island trail'],c:'sea',x:1787,y:720,d:['누리마루 APEC하우스를 지나는 해안 산책로','Coastal walk past Nurimaru APEC House'],f:[['해운대 해리단길','Haeridan-gil','카페·식당 골목','Café street']]},
+ {id:'gwangalli',n:['광안리해수욕장','Gwangalli Beach'],c:'sea',x:1620,y:851,d:['광안대교 야경과 주말 드론쇼','Gwangan Bridge at night and weekend drone shows'],v:[5385447,5678442],r:4,f:[['수변최고돼지국밥','Subyeon Choego Dwaeji Gukbap','돼지국밥','Pork soup'],['민락 회센터','Millak raw-fish center','회','Raw fish']]},
+ {id:'beomeosa',n:['범어사','Beomeosa Temple'],c:'his',x:1241,y:482,d:['금정산 자락의 천년 고찰','Thousand-year-old temple on Geumjeongsan'],v:[10780,14336],f:[['금정산성 마을','Sanseong village','산성막걸리·흑염소','Makgeolli & local fare']]},
+ {id:'geumjeong',n:['금정산성','Geumjeong Fortress'],c:'his',x:1201,y:738,d:['국내 최대 규모의 산성, 능선 트레킹','Korea\'s largest mountain fortress, ridge hikes'],f:[['금정산성 마을','Sanseong village','산성막걸리','Fortress makgeolli']]},
+ {id:'dongnae',n:['동래읍성','Dongnae Eupseong'],c:'his',x:1442,y:707,d:['조선시대 읍성 성곽길','Joseon-era walled town ramparts'],f:[['동래할매파전','Dongnae Halmae Pajeon','동래파전','Green onion pancake']]},
+ {id:'imsi',n:['임시수도기념관','Provisional Capital Memorial Hall'],c:'his',x:1060,y:1050,d:['6·25 피란수도 시절 대통령 관저','Presidential residence of the wartime capital'],f:[['부평깡통시장','Bupyeong Kkangtong Market','어묵·야시장','Fish cakes & night market']]},
+ {id:'station',n:['부산역','Busan Station'],c:'mkt',x:1425,y:907,d:['KTX 관문, 초량·차이나타운과 이어짐','KTX gateway next to Choryang and Chinatown'],f:[['본전돼지국밥','Bonjeon Dwaeji Gukbap','돼지국밥','Pork soup'],['초량밀면','Choryang Milmyeon','밀면','Cold wheat noodles'],['신발원','Sinbalwon','만두','Dumplings']]},
+ {id:'tower',n:['부산타워·용두산공원','Busan Tower & Yongdusan Park'],c:'his',x:1322,y:809,d:['원도심과 항구가 한눈에 보이는 전망대','Views over the old town and harbour'],f:[['18번완당','No.18 Wandang','완당','Wonton noodles'],['할매가야밀면','Halmae Gaya Milmyeon','밀면','Cold wheat noodles']]},
+ {id:'gamcheon',n:['감천문화마을','Gamcheon Culture Village'],c:'vil',x:1143,y:903,d:['계단식 파스텔 마을, 기념품 거리','Pastel hillside village with a souvenir street'],f:[['감천 골목 카페','Gamcheon alley cafés','카페','Cafés']]},
+ {id:'bosu',n:['보수동책방골목','Bosu-dong Book Street'],c:'vil',x:1202,y:1011,d:['피란 시절부터 이어진 헌책방 골목','Second-hand book alley since the war years'],f:[['이재모피자','Lee Jae-mo Pizza','피자','Pizza']]},
+ {id:'jagalchi',n:['자갈치시장','Jagalchi Market'],c:'mkt',x:1346,y:1014,d:['국내 최대 수산시장, 2층 회센터','Korea\'s largest fish market'],f:[['백화양곱창','Baekhwa Yang Gopchang','곱창구이','Grilled tripe'],['개미집','Gaemijip','낙곱새','Octopus-tripe-shrimp stew']]},
+ {id:'gukje',n:['국제시장','Gukje Market'],c:'mkt',x:1192,y:1112,d:['비빔당면·유부주머니 먹자골목','Food alley of glass noodles and tofu pouches'],f:[['국제시장 먹자골목','Gukje food alley','비빔당면','Glass noodles'],['부평깡통시장','Bupyeong Kkangtong Market','어묵·씨앗호떡','Fish cakes & seed hotteok']]},
+ {id:'huinnyeoul',n:['흰여울문화마을','Huinnyeoul Culture Village'],c:'vil',x:1452,y:1111,d:['영도 절벽 위 하얀 마을과 해안 산책로','White cliffside village on Yeongdo'],v:[382298,280038],f:[['신기산업','Singi Sanup','오션뷰 카페','Ocean-view café']]},
+ {id:'taejongdae',n:['태종대','Taejongdae'],c:'sea',x:1338,y:1189,d:['다누비열차로 도는 해안 절벽과 등대','Sea cliffs and lighthouse by Danubi train'],v:[864563,746259],f:[['태종대 조개구이촌','Taejongdae clam village','조개구이','Grilled shellfish']]},
+ {id:'oryukdo',n:['오륙도','Oryukdo Islets'],c:'sea',x:1192,y:1274,d:['스카이워크에서 보는 다섯·여섯 섬','Five-or-six islets seen from the skywalk'],f:[['쌍둥이돼지국밥','Ssangdungi Dwaeji Gukbap','돼지국밥','Pork soup']]},
+ {id:'dadaepo',n:['다대포해수욕장','Dadaepo Beach'],c:'sea',x:998,y:1216,d:['부산 최고의 일몰과 넓은 갯벌','Busan\'s best sunsets over wide tidal flats'],v:[522316,551162],f:[['장림포구','Jangnim port','포구 카페','Harbour cafés']]}
+];
+const HQW={haedong: 219, songjeong: 171, beomeosa: 123, haeundae: 199, blueline: 121, dongnae: 167, dongbaek: 146, geumjeong: 167, tower: 147, gwangalli: 164, gamcheon: 151, station: 173, jagalchi: 136, bosu: 117, imsi: 113, gukje: 230, huinnyeoul: 140, taejongdae: 175, dadaepo: 184, oryukdo: 166};
+P.forEach(p=>{p.hq='img/hq2/'+p.id+'.webp';p.w=HQW[p.id]});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+P.forEach(p=>{if(p.v)p.ch=+((p.v[1]-p.v[0])/p.v[0]*100).toFixed(1)});
+const HIDE=['station'];const PV=P.filter(p=>!HIDE.includes(p.id));
+const COURSES=[
+ {id:'c1',no:1,n:['원도심 노을 코스','Old Town Sunset Route'],sn:['🌅 원도심 노을','🌅 Old Town Sunset'],rain:1,s:['gukje','tower','jagalchi','bosu','dadaepo'],
+  seg:[['도보 약 10분','Walk ~10 min','약 5분','~5 min'],['도보 약 12분','Walk ~12 min','약 5분','~5 min'],['도보 약 15분','Walk ~15 min','약 7분','~7 min'],['도보+지하철 1호선 약 45분','Walk + Metro Line 1 ~45 min','약 30분','~30 min']],
+  tot:['약 1시간 20분','~1 h 20 min','약 47분','~47 min'],notes:[]},
+ {id:'c2',no:2,n:['동부 해안 드라이브 코스','East Coast Seaside Route'],sn:['🌊 동부 해안','🌊 East Coast'],sun:1,s:['haedong','songjeong','blueline','haeundae','dongbaek','gwangalli'],
+  seg:[['버스 약 20분','Bus ~20 min','약 10분','~10 min'],['버스 약 25분','Bus ~25 min','약 15분','~15 min'],['도보 약 20분','Walk ~20 min','약 7분','~7 min'],['도보 약 10분','Walk ~10 min','약 5분','~5 min'],['도보+지하철 2호선 약 30분','Walk + Metro Line 2 ~30 min','약 15분','~15 min']],
+  tot:['약 1시간 45분','~1 h 45 min','약 52분','~52 min'],notes:[['블루라인파크 해변열차(유료)를 이용하면 미포~송정 구간은 약 35분입니다.','By the paid Blueline Park beach train, Mipo–Songjeong takes about 35 min.']]},
+ {id:'c3',no:3,n:['북부 역사 산책 코스','North Heritage Walk'],sn:['🏯 북부 역사','🏯 North Heritage'],s:['dongnae','geumjeong','beomeosa'],
+  seg:[['버스 약 40분','Bus ~40 min','약 25분','~25 min'],['버스 약 30분','Bus ~30 min','약 15분','~15 min']],
+  tot:['약 1시간 10분','~1 h 10 min','약 40분','~40 min'],notes:[['금정산성은 탐방(트레킹) 시간을 제외한 이동 시간입니다.','Geumjeong Fortress time excludes hiking.']]},
+ {id:'c4',no:4,n:['영도 바다 절벽 코스','Yeongdo Cliffs Route'],sn:['⛴️ 영도 바다','⛴️ Yeongdo Sea'],s:['gukje','huinnyeoul','taejongdae'],
+  seg:[['버스 약 25분','Bus ~25 min','약 12분','~12 min'],['버스 약 25분','Bus ~25 min','약 15분','~15 min']],
+  tot:['약 50분','~50 min','약 27분','~27 min'],notes:[]}
+];
+const CNOTES=[['이동 시간만 합산한 대략적인 값이며, 관광·식사·대기 시간은 제외했습니다.','Travel time only, approximate; sightseeing, meals and waiting are excluded.'],['교통 상황·요일·배차 간격에 따라 달라질 수 있습니다.','May vary with traffic, day of week and service intervals.'],['렌터카는 주차 및 주차장 탐색 시간이 별도로 필요합니다.','Allow extra time for parking with a rental car.']];
+const S={lang:'ko',view:'home',sel:'haeundae',cat:'all',course:'c2',my:[],zoom:2.4,route:null};
+try{const sv=JSON.parse(localStorage.getItem('bubi')||'{}');if(sv.lang)S.lang=sv.lang;if(Array.isArray(sv.my))S.my=sv.my.filter(i=>byId[i]&&!HIDE.includes(i));}catch(e){}
+const save=()=>{try{localStorage.setItem('bubi',JSON.stringify({lang:S.lang,my:S.my}))}catch(e){}};
+const L=a=>a[S.lang==='ko'?0:1];
+const t=k=>L(T[k]);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const man=n=>S.lang==='ko'?(n>=10000?(Math.round(n/1000)/10).toLocaleString()+'만':n.toLocaleString()):(n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':n);
+const pct=c=>`<span class="${c>=0?'up':'down'}">${c>=0?'▲':'▼'}${Math.abs(c)}%</span>`;
+const img=p=>p.hq||`img/pl/${p.id}.jpg`;
+
+/* weather: tries Open-Meteo (works when hosted elsewhere), falls back to sample */
+const WXI={0:'☀',1:'🌤',2:'⛅',3:'☁',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌧',63:'🌧',65:'🌧',71:'🌨',73:'🌨',80:'🌦',81:'🌧',82:'🌧',95:'⛈'};
+const today=new Date();
+let WX={live:false,days:[[0,9,2],[2,7,1],[3,6,1],[61,8,3],[2,7,1],[0,10,2],[1,11,3]].map((a,i)=>({code:a[0],max:a[1],min:a[2],date:new Date(today.getFullYear(),today.getMonth(),today.getDate()+i)}))};
+const rainy=()=>[51,53,55,61,63,65,80,81,82,95].includes(WX.days[0].code);
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),4000);const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.18&longitude=129.08&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul',{signal:c.signal});const j=await r.json();WX={live:true,days:j.daily.time.slice(0,7).map((d,i)=>{const[y,m,dd]=d.split('-').map(Number);return{code:j.daily.weather_code[i],max:Math.round(j.daily.temperature_2m_max[i]),min:Math.round(j.daily.temperature_2m_min[i]),date:new Date(y,m-1,dd)}})};render()}catch(e){}})();
+
+function home(){
+ const d0=WX.days[0],ic=WXI[d0.code]||'⛅';
+ const wxw=S.lang==='ko'?(rainy()?'비':d0.code<=1?'맑음':'구름'):(rainy()?'rain':d0.code<=1?'clear':'cloudy');
+ $('homeHl').innerHTML=S.lang==='ko'?`오늘 부산은 <em>${wxw} ${d0.max}°</em>,<br>${rainy()?'실내 시장 코스가 좋겠어요':'바다 보러 가기 좋은 날이에요'}`:`Busan today: <em>${wxw}, ${d0.max}°</em><br>${rainy()?'A day for indoor markets':'A good day for the sea'}`;
+ const cards=[['haeundae','sea','hq2/haeundae.webp','linear-gradient(180deg,#5B95FF 0%,#9EC3FF 45%,#F2F7FF 100%)'],['beomeosa','his','hq2/beomeosa.webp','linear-gradient(180deg,#FF9A80 0%,#FFC9B9 45%,#FFF4F0 100%)'],['gamcheon','vil','hq2/gamcheon.webp','linear-gradient(180deg,#7C8CFF 0%,#BFC6FF 45%,#F4F5FF 100%)'],['blueline','sea','hq2/blueline.webp','linear-gradient(180deg,#4FB7E8 0%,#A6DCF5 45%,#F0FAFF 100%)']];
+ $('themeCards').innerHTML=cards.map(([id,c,ic,bg])=>{const p=byId[id];return `<button class="tc" style="background:${bg}" data-go="${id}"><h3>${L(CAT[c]).slice(2)}</h3><span class="pl">${esc(L(p.n))}</span><img src="img/${ic}" alt=""><span class="st">${p.v?`<span>${man(p.v[1])}${S.lang==='ko'?' 명':''}</span><span>${pct(p.ch)}</span>`:`<span>${esc(L(p.d)).slice(0,14)}…</span>`}</span></button>`}).join('');
+ const rc=COURSES.find(c=>rainy()?c.rain:c.sun);
+ $('recBan').dataset.course=rc.id;
+ $('recBan').innerHTML=`<span><b>${S.lang==='ko'?'부비 추천 · ':'BU:BI pick · '}${esc(L(rc.n))}</b><span>${rc.s.map(i=>L(byId[i].n)).join(' → ')}</span></span><i class="orb"></i>`;
+ $('wxSrc').textContent=WX.live?t('liveWx'):t('sampleWx');
+ const dn=S.lang==='ko'?['일','월','화','수','목','금','토']:['Su','Mo','Tu','We','Th','Fr','Sa'];
+ $('week').innerHTML=WX.days.map((d,i)=>`<div class="d${i?'':' on'}">${dn[d.date.getDay()]}<b>${d.date.getDate()}</b><i>${WXI[d.code]||'⛅'}</i>${d.max}°</div>`).join('');
+ $('foods').innerHTML=FOODS.map(f=>`<button class="fd" data-food="${f.id}" style="background:linear-gradient(160deg,${f.bg})"><span>${esc(L(f.n))}</span><small>${esc(L(f.k))}</small><img src="img/food/${f.id}.webp" alt=""></button>`).join('');
+ foodDetail();
+}
+
+function cats(){
+ $('cats').innerHTML=[['all',T.all],...Object.entries(CAT)].map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${S.cat===k}">${esc(L(v))}</button>`).join('');
+}
+function pins(){
+ const route=S.route||[];
+ let h=PV.map(p=>`<button class="pin${p.hq?' pic':''}${p.id===S.sel?' sel':''}${S.cat!=='all'&&p.c!==S.cat?' dim':''}" style="left:${p.x/W*100}%;top:${p.y/H*100}%${p.hq?`;width:${p.w/W*100}%`:''}" data-pin="${p.id}" data-n="${esc(L(p.n))}${p.ch!=null?' '+(p.ch>=0?'▲':'▼')+Math.abs(p.ch)+'%':''}" aria-label="${esc(L(p.n))}">${p.hq?`<img src="${p.hq}" alt="">`:'<i></i>'}</button>`).join('');
+ $('mapin').querySelectorAll('.pin').forEach(e=>e.remove());
+ $('mapin').insertAdjacentHTML('beforeend',h);
+ $('mapRoute').innerHTML=route.length>1?`<polyline points="${route.map(i=>byId[i].x+','+byId[i].y).join(' ')}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><polyline points="${route.map(i=>byId[i].x+','+byId[i].y).join(' ')}" fill="none" stroke="#427EFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 18"/>`:'';
+}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function sheet(){
+ const p=byId[S.sel];
+ if(!p){$('sheet').innerHTML=`<div class="grab"></div><p class="note">${t('pickPlace')}</p>`;return}
+ const inMy=S.my.includes(p.id);
+ const near=PV.filter(q=>q!==p&&(S.cat==='all'||q.c===S.cat)).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,4);
+ const rk=p.r?`<div><small>${t('rank')}</small><b>${S.lang==='ko'?p.r+'위':'#'+p.r}</b></div>`:'';
+ $('sheet').innerHTML=`<div class="grab"></div>
+ <div class="det"><img class="thumb" src="${img(p)}" alt=""><div><div class="k">${esc(L(CAT[p.c]))}</div><h3>${esc(L(p.n))}</h3><p>${esc(L(p.d))}</p></div></div>
+ ${p.v||p.ch!=null?`<div class="stat3">${p.v?`<div><small>${t('visitors')}</small><b>${man(p.v[1])}</b></div>`:''}<div><small>${p.chn?esc(L(p.chn)):t('yoy')}</small><b>${pct(p.ch)}</b></div>${rk}</div>`:''}
+ <button class="cta" data-add="${p.id}" aria-pressed="${inMy}" style="${inMy?'':'background:#fff;color:var(--p);box-shadow:0 8px 18px rgba(66,126,255,.15)'}">${inMy?t('added'):t('add')} · ${t('myCourse')} ${S.my.length}</button>
+ <div class="sec" style="padding:18px 0 4px"><h2>${t('near')}</h2><small>${t('foodNote')}</small></div>
+ ${p.f.map(f=>`<div class="li"><span class="fi">${esc((S.lang==='ko'?f[0]:f[1]).slice(0,1))}</span><span><b>${esc(S.lang==='ko'?f[0]:f[1])}</b><small>${esc(S.lang==='ko'?f[2]:f[3])}</small></span></div>`).join('')}
+ <div class="sec" style="padding:18px 0 4px"><h2>${t('nearPlaces')}</h2></div>
+ ${near.map(q=>`<button class="li" data-pin="${q.id}"><img class="av" src="${img(q)}" alt=""><span><b>${esc(L(q.n))}</b><small>${esc(L(CAT[q.c]))}${q.ch!=null?' · ':''}</small>${q.ch!=null?pct(q.ch):''}</span><span class="add" aria-pressed="${S.my.includes(q.id)}" data-add="${q.id}">${S.my.includes(q.id)?t('added'):t('add')}</span></button>`).join('')}`;
+}
+function setZoom(z,cx,cy){
+ const v=$('mapv'),w=v.clientWidth;
+ const fx=cx??(v.scrollLeft+w/2)/($('mapin').clientWidth||w),fy=cy??(v.scrollTop+v.clientHeight/2)/($('mapin').clientHeight||1);
+ S.zoom=Math.max(1,Math.min(4,z));
+ $('mapin').style.width=(w*S.zoom)+'px';
+ v.scrollLeft=fx*w*S.zoom-w/2;v.scrollTop=fy*(w*S.zoom*H/W)-v.clientHeight/2;
+}
+function mapCenter(){const v=$('mapv'),mi=$('mapin'),w=v.clientWidth;return [(v.scrollLeft+w/2)/(mi.clientWidth||w),(v.scrollTop+v.clientHeight/2)/(mi.clientHeight||1)]}
+function animZoom(z1,fx1,fy1,ms=520){const v=$('mapv');if(!v.clientWidth||matchMedia('(prefers-reduced-motion: reduce)').matches){setZoom(z1,fx1,fy1);return}
+ const [fx0,fy0]=mapCenter(),z0=S.zoom;fx1=fx1??fx0;fy1=fy1??fy0;z1=Math.max(1,Math.min(4,z1));cancelAnimationFrame(animZoom.r);const t0=performance.now();
+ const f=()=>{const n=performance.now(),k=Math.min(1,(n-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setZoom(z0+(z1-z0)*e,fx0+(fx1-fx0)*e,fy0+(fy1-fy0)*e);if(k<1)animZoom.r=requestAnimationFrame(f)};animZoom.r=requestAnimationFrame(f)}
+function focus(id,inst){const p=byId[id];if(!p)return;if(inst)setZoom(S.zoom,p.x/W,p.y/H);else animZoom(S.zoom,p.x/W,p.y/H)}
+
+function courseView(){
+ const ko=S.lang==='ko';
+ $('courseHl').innerHTML=ko?'부비가 골라 본<br><em>부산 여행 코스</em>':'BU:BI picks<br><em>Busan routes</em>';
+ $('courseChips').innerHTML=COURSES.map(c=>`<button class="chip" data-course="${c.id}" aria-pressed="${S.course===c.id}">${esc(L(c.sn))}</button>`).join('')+`<button class="chip" data-course="my" aria-pressed="${S.course==='my'}">💙 ${t('myCourse')} ${S.my.length}</button>`;
+ let ids,title,c=null;
+ if(S.course==='my'){
+  title=t('myCourse');
+  if(!S.my.length){$('courseBody').innerHTML=`<div class="empty glass">${t('emptyCourse')}</div><button class="cta" data-goview="map">${t('goMap')}</button>`;courseView.steps=[];return}
+  ids=S.my;
+ }else{c=COURSES.find(x=>x.id===S.course)||COURSES[0];ids=c.s;title=L(c.n)}
+ const pts=ids.map(i=>byId[i]);
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+ let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ let w=Math.max(x1-x0,200)+300,h=Math.max(y1-y0,150)+320;const ar=230/420;
+ if(h/w<ar)h=w*ar;else w=h/ar;
+ const cx=(x0+x1)/2,cy=(y0+y1)/2+30,vx=cx-w/2,vy=cy-h/2;
+ const line=pts.map(p=>p.x+','+p.y).join(' ');
+ const sw=w/140;
+ const ov=c?`<div><b>${pts.length}${ko?'곳':''}</b><small>${t('stops')}</small></div><div><b>${ko?c.tot[0].replace('약 ',''):c.tot[1]}</b><small>${ko?'대중교통':'Transit'}</small></div><div><b>${ko?c.tot[2].replace('약 ',''):c.tot[3]}</b><small>${ko?'렌터카':'Rental car'}</small></div>`:`<div><b>${pts.length}${ko?'곳':''}</b><small>${t('stops')}</small></div>`;
+ const seg=i=>c&&c.seg[i]?`<div class="seg"><span>🚌 ${esc(ko?c.seg[i][0]:c.seg[i][1])}</span><span>🚗 ${esc(ko?c.seg[i][2]:c.seg[i][3])}</span></div>`:'';
+ $('courseBody').innerHTML=`<div class="rc"><svg viewBox="${vx} ${vy} ${w} ${h}" preserveAspectRatio="xMidYMid slice"><image href="img/map.jpg" x="0" y="0" width="${W}" height="${H}"/>${PV.filter(p=>p.hq).map(p=>`<image href="${p.hq}" x="${p.x-p.w/2}" y="${p.y-p.w/2}" width="${p.w}" height="${p.w}" preserveAspectRatio="xMidYMid meet"/>`).join('')}<polyline points="${line}" fill="none" stroke="#fff" stroke-width="${sw*2.2}" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><polyline points="${line}" fill="none" stroke="#427EFF" stroke-width="${sw*1.2}" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${sw*2}" fill="${i?'#427EFF':'#FF7A5C'}" stroke="#fff" stroke-width="${sw*.8}"/>`).join('')}</svg><div class="veil"></div>
+ <div class="hd"><span>${esc(title)}</span><span>${WXI[WX.days[0].code]||'⛅'} ${WX.days[0].max}°</span></div>
+ <div class="ov">${ov}</div></div>
+ <div class="steps glass">${pts.map((p,i)=>`<div class="stp"><span class="k">${i+1}</span><button data-pin="${p.id}" style="text-align:left;flex:1"><b>${esc(L(p.n))}</b><small>${esc(L(CAT[p.c]))}</small></button>${c?'':`<button class="rm" data-rm="${p.id}">${t('remove')}</button>`}</div>${seg(i)}`).join('')}
+ ${c?`<div class="tot"><span>${ko?'총 이동 시간':'Total travel'}</span><span>🚌 ${esc(ko?c.tot[0]:c.tot[1])}</span><span>🚗 ${esc(ko?c.tot[2]:c.tot[3])}</span></div>`:''}</div>
+ ${c?`<ul class="cnotes">${[...CNOTES,...c.notes].map(n=>`<li>${esc(L(n))}</li>`).join('')}</ul>`:''}
+ <button class="cta" data-showroute="1">${t('showMap')}</button>`;
+ courseView.steps=ids.slice();
+}
+
+function statsView(){
+ const ko=S.lang==='ko';
+ $('statsHl').innerHTML=ko?'작년 부산엔<br><em>6,211만 명</em>이 다녀갔어요':'<em>62.1M visits</em><br>to Busan\'s top sites in 2024';
+ const top=[['서면','Seomyeon',9005955],['해운대해수욕장','Haeundae Beach',5971507],['해운대시장','Haeundae Market',5938380],['광안리해수욕장','Gwangalli Beach',5678442],['오시리아','Osiria',4636545]];
+ const upL=[['국립해양박물관','National Maritime Museum',86.9],['범어사','Beomeosa',33.0],['부산민주공원','Busan Democracy Park',30.3],['전포카페거리','Jeonpo Café Street',26.3],['아미산 전망대','Amisan Observatory',18.1]];
+ const dnL=[['흰여울문화마을','Huinnyeoul Village',-26.7],['청사포','Cheongsapo',-17.0],['기장 대변항 일대','Gijang Daebyeon area',-15.2],['태종대','Taejongdae',-13.7],['을숙도','Eulsukdo',-11.2]];
+ const types=[['해양·해변','Sea & beach',3.1],['카페·상권','Cafés & shops',12.8],['문화·역사','Culture & history',20.7],['자연·생태','Nature',1.4],['전통시장','Traditional markets',-2.1],['체험·복합시설','Experience venues',-0.8]];
+ const tbl=[['서면','Seomyeon',9234176,9005955],['해운대해수욕장','Haeundae Beach',5899904,5971507],['해운대시장','Haeundae Market',6313209,5938380],['광안리해수욕장','Gwangalli Beach',5385447,5678442],['오시리아','Osiria',4443722,4636545],['전포카페거리','Jeonpo Café St.',1593914,2013448],['낙동강생태공원','Nakdonggang Eco Park',3266403,3559423],['다대포해수욕장','Dadaepo Beach',522316,551162],['국립해양박물관','Maritime Museum',104002,194421],['범어사','Beomeosa',10780,14336],['흰여울문화마을','Huinnyeoul Village',382298,280038],['태종대','Taejongdae',864563,746259]];
+ const spend=[['식음료','Food & drink',45.2],['대형쇼핑몰','Malls',37.3],['기타','Other',9.5],['호텔','Hotels',3.0],['레저용품 쇼핑','Leisure goods',2.7],['기타숙박','Other lodging',2.3]];
+ const food=[['일반음식점','Restaurants','해산물, 회, 육류','Seafood, raw fish, meat'],['부산 향토음식','Busan local food','돼지국밥, 밀면, 낙곱새','Pork soup, milmyeon, nakgopsae'],['카페 & 베이커리','Cafés & bakeries','오션뷰 대형 카페 · 방문 빈도 1위','Big ocean-view cafés · most visited'],['주점 & 야간 다이닝','Bars & night dining','포장마차, 맥주','Tent bars, beer'],['분식 & 길거리음식','Snacks & street food','어묵, 씨앗호떡','Fish cake, seed hotteok']];
+ const shop=[['해외 명품 & 럭셔리 잡화','Luxury goods','가방, 시계, 주얼리','Bags, watches, jewellery'],['K-뷰티 & 헬스','K-beauty & health','스킨케어, 화장품','Skincare, cosmetics'],['K-패션 & 영패션','K-fashion','국내 디자이너 브랜드','Korean designer brands'],['팝업·K-팝·캐릭터 굿즈','Pop-ups & K-pop goods','한정판, 아이돌 굿즈','Limited & idol merch'],['아웃도어·스포츠 & 골프','Outdoor & golf','가족·레저 구매','Family & leisure'],['프리미엄 식품 & 로컬 디저트','Premium food & desserts','어묵, 바다샌드','Fish cake, Bada sand']];
+ const goods=[['신세계 센텀시티 · 롯데백화점','Shinsegae Centum City · Lotte','서면·광복','Seomyeon, Gwangbok'],['동백상회','Dongbaek Sanghoe','부산역점 / 편집숍','Busan Station / select shop'],['블루라인파크 블루스텝','Blue Step, Blueline Park','해운대','Haeundae'],['감천문화마을 기념품 거리','Gamcheon souvenir street','',''],['흰여울문화마을 소품샵','Huinnyeoul craft shops','영도','Yeongdo'],['BIG shop','BIG shop','부산 도시브랜드숍 / 부기 굿즈','City brand shop / Boogi goods'],['해리단길 & 전포카페거리 소품샵','Haeridan-gil & Jeonpo shops','','']];
+ const ins=[['기존 관광지의 양극화','Old favourites split','해운대·광안리는 늘고 서면·태종대·흰여울은 감소','Haeundae and Gwangalli grew; Seomyeon, Taejongdae, Huinnyeoul fell'],['신흥 상권의 성장','New districts rise','전포카페거리 +26.3%, 높은 증가세','Jeonpo Café Street +26.3%'],['문화시설 관광 수요 확대','Culture draws more','국립해양박물관 +86.9%','National Maritime Museum +86.9%'],['자연 관광지 지속적 인기','Nature stays popular','낙동강생태공원 +9.0%, 일광해수욕장 +11.6%','Nakdonggang Eco Park +9.0%, Ilgwang Beach +11.6%'],['관광 수요의 다변화','Demand diversifies','해변 중심에서 상권·문화·자연으로 확대','From beaches to shops, culture and nature']];
+ statsView.tbl=tbl;
+ const nm=r=>ko?r[0]:r[1];
+ const mx=Math.max(...top.map(r=>r[2]));
+ $('statsBody').innerHTML=`
+ <div class="darkc"><span class="no">2024</span><p>${ko?'가장 크게 늘어난 곳은<br><b>국립해양박물관</b>이에요':'Biggest riser:<br><b>National Maritime Museum</b>'}</p>
+  <div class="bc" style="left:18px;top:140px;width:66px;height:66px;background:#6B7386;font-size:14px">+30.3%<small>${ko?'민주공원':'Democracy Pk'}</small></div>
+  <div class="bc" style="left:92px;top:122px;width:84px;height:84px;background:#7F879A;font-size:15px">+33.0%<small>${ko?'범어사':'Beomeosa'}</small></div>
+  <div class="bc" style="right:16px;top:44px;width:min(160px,42%);aspect-ratio:1;background:radial-gradient(circle at 35% 30%,#7FA9FF,#427EFF 70%);font-size:30px;box-shadow:0 10px 30px rgba(66,126,255,.5)">+86.9%<small style="font-size:12px">${ko?'국립해양박물관':'Maritime Museum'}</small></div></div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'관광객이 가장 많이 찾은 곳은?':'Most visited places'}</h3>${top.map(r=>`<div class="bar"><span>${nm(r)}</span><span class="tr"><span style="width:${r[2]/mx*100}%"></span></span><span class="v">${man(r[2])}</span></div>`).join('')}
+  <p class="note" style="padding:6px 0 0">${ko?'총 방문객 61,691,942명(2023) → 62,110,355명(2024), ▲0.7%':'Total 61,691,942 (2023) → 62,110,355 (2024), up 0.7%'}</p></div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'어디가 늘고, 어디가 줄었을까?':'Who grew, who shrank?'}</h3>${[...upL,...dnL].map(r=>`<div class="pm"><span>${nm(r)}</span><span class="ax"><span style="${r[2]>=0?`left:50%;width:${r[2]/90*50}%;background:linear-gradient(90deg,#FF7A5C,#FFB5A3)`:`right:50%;width:${-r[2]/90*50}%;background:linear-gradient(270deg,#427EFF,#95CFFF)`}"></span></span>${pct(r[2])}</div>`).join('')}</div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'관광 유형별로 보면?':'By type of attraction'}</h3>${types.map(r=>`<div class="pm"><span>${nm(r)}</span><span class="ax"><span style="${r[2]>=0?`left:50%;width:${r[2]/22*50}%;background:linear-gradient(90deg,#FF7A5C,#FFB5A3)`:`right:50%;width:${-r[2]/22*50}%;background:linear-gradient(270deg,#427EFF,#95CFFF)`}"></span></span>${pct(r[2])}</div>`).join('')}</div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'주요 관광지 12곳 방문객 변화':'12 key sites, visitors'}</h3><div class="scroll"><table><thead><tr><th>${ko?'관광지':'Site'}</th><th>2023</th><th>2024</th><th>${ko?'증감률':'Change'}</th></tr></thead><tbody>${tbl.map(r=>`<tr><td>${nm(r)}</td><td>${r[2].toLocaleString()}</td><td>${r[3].toLocaleString()}</td><td>${pct(+((r[3]-r[2])/r[2]*100).toFixed(1))}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'부산 여행, 어디에 돈을 쓸까? (2024 카드 지출)':'Where does the money go? (2024 card spend)'}</h3>${spend.map((r,i)=>`<div class="bar"><span>${nm(r)}</span><span class="tr${i?'':' c'}"><span style="width:${r[2]/45.2*100}%"></span></span><span class="v">${r[2]}%</span></div>`).join('')}
+  <p class="note" style="padding:6px 0 0">${ko?'식음료 + 대형쇼핑몰 = <b style="color:var(--p)">82.5%</b>':'Food + malls = <b style="color:var(--p)">82.5%</b>'}</p></div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'무엇을 먹었을까? 식음료 TOP 5':'What people eat: top 5'}</h3><ol class="rank">${food.map(r=>`<li><span><b>${nm(r)}</b><br><small>${ko?r[2]:r[3]}</small></span></li>`).join('')}</ol></div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'쇼핑몰에선 무엇을 샀을까? TOP 6':'Mall shopping: top 6'}</h3><ol class="rank">${shop.map(r=>`<li><span><b>${nm(r)}</b><br><small>${ko?r[2]:r[3]}</small></span></li>`).join('')}</ol></div>
+ <div class="qa glass"><h3><i>Q</i>${ko?'부산 굿즈는 어디서 살까? TOP 7':'Where to buy Busan goods: top 7'}</h3><ol class="rank">${goods.map(r=>`<li><span><b>${nm(r)}</b>${(ko?r[2]:r[3])?`<br><small>${ko?r[2]:r[3]}</small>`:''}</span></li>`).join('')}</ol></div>
+ <div class="qa" style="background:var(--dark);color:#fff"><h3><i>!</i>${ko?'핵심 인사이트':'Key insights'}</h3><ul class="ins">${ins.map(r=>`<li style="border-color:rgba(255,255,255,.12)"><b style="color:var(--s2)">${ko?r[0]:r[1]}</b><span style="font-size:14px;opacity:.9">${ko?r[2]:r[3]}</span></li>`).join('')}</ul></div>
+ <p class="src">${t('source')}</p>`;
+
+ const more=ko?'자세히 보기 ›':'Details ›';
+ [...$('statsBody').children].filter(e=>e.matches('.darkc,.qa')).forEach((e,i)=>{e.dataset.st=ST_KEYS[i];e.setAttribute('role','button');e.tabIndex=0;e.insertAdjacentHTML('beforeend',`<span class="more">${more}</span>`)});
+ stDetail();
+}
+/* food detail */
+const FOODS=[
+ {id:'gukbap',n:['돼지국밥','Dwaeji gukbap'],k:['향토음식','Local soul food'],bg:'#FF9A80,#FFD0C2',
+  d:['피란 시절 돼지 뼈로 끓여 먹던 데서 시작된 부산의 대표 국밥이에요. 뽀얀 국물에 수육을 듬뿍 넣고, 부추무침과 새우젓으로 간을 맞춰 먹어요.','Busan\'s signature soup, born in the wartime refugee years. Milky pork-bone broth with sliced pork; season it with chive salad and salted shrimp.'],
+  tip:['다대기(양념장)는 처음엔 조금만 넣고, 반쯤 먹은 뒤 더 넣어 두 가지 맛을 즐겨보세요.','Add only a little red seasoning at first, then more halfway for two flavours.'],
+  r:[['쌍둥이돼지국밥','Ssangdungi Dwaeji Gukbap','남구 대연동','Daeyeon-dong, Nam-gu','부산 사람들이 꼽는 대표 국밥집','A locals\' favourite','gwangalli'],
+     ['합천국밥집','Hapcheon Gukbapjip','부산진구 서면','Seomyeon','서면 돼지국밥 골목의 오래된 집','A veteran of Seomyeon\'s gukbap alley','dongnae'],
+     ['수변최고돼지국밥','Subyeon Choego Dwaeji Gukbap','수영구 민락동','Millak-dong, Suyeong-gu','광안리 바다 근처, 늦게까지 여는 국밥집','Near Gwangalli, open late','gwangalli']]},
+ {id:'milmyeon',n:['밀면','Milmyeon'],k:['향토음식','Cold wheat noodles'],bg:'#5B95FF,#A9CBFF',
+  d:['피란민들이 메밀 대신 밀가루로 냉면을 만들면서 생긴 부산 음식이에요. 살얼음 동동 뜬 시원한 육수(물밀면)와 매콤한 양념(비빔밀면) 두 가지로 먹어요.','Created by refugees who made naengmyeon with wheat instead of buckwheat. Order it icy in broth (mul) or spicy (bibim).'],
+  tip:['식초와 겨자를 조금씩 넣으면 더 시원해요. 여름엔 점심시간을 피하면 덜 기다려요.','A little vinegar and mustard makes it even more refreshing. In summer, avoid the lunch rush.'],
+  r:[['내호냉면','Naeho Naengmyeon','남구 우암동','Uam-dong, Nam-gu','밀면의 원조로 알려진 오래된 노포','Known as the birthplace of milmyeon','gwangalli'],
+     ['개금밀면','Gaegeum Milmyeon','부산진구 개금동','Gaegeum-dong','쫄깃한 면과 진한 육수로 유명','Famous for chewy noodles, rich broth','gamcheon'],
+     ['가야밀면','Gaya Milmyeon','부산진구 가야동','Gaya-dong','현지인 줄 서는 밀면 맛집','Locals queue here','gamcheon'],
+     ['춘하추동밀면','Chunhachudong Milmyeon','부산진구 서면','Seomyeon','서면에서 접근하기 좋은 밀면집','Easy to reach in Seomyeon','dongnae']]},
+ {id:'nakgopsae',n:['낙곱새','Nakgopsae'],k:['향토음식','Octopus-tripe stew'],bg:'#FF7A5C,#FFB5A3',
+  d:['낙지·곱창·새우를 매콤한 양념에 함께 끓인 전골이에요. 밥 위에 올려 비벼 먹고, 마지막엔 볶음밥으로 마무리해요.','Small octopus, beef tripe and shrimp simmered in a spicy sauce. Spoon it over rice, then finish with fried rice.'],
+  tip:['맵기가 걱정되면 주문할 때 덜 맵게 요청하고, 김가루 볶음밥은 꼭 추가하세요.','Ask for it milder if you like, and don\'t skip the fried rice at the end.'],
+  r:[['개미집 (남포 본점)','Gaemijip (Nampo)','중구 남포동','Nampo-dong, Jung-gu','낙곱새를 대중화한 집, 국제시장과 가까워요','Made nakgopsae famous; near Gukje Market','gukje'],
+     ['조방낙지','Jobang Nakji','동구 범일동','Beomil-dong, Dong-gu','낙지볶음 원조로 꼽히는 노포','A classic spicy-octopus institution','tower']]},
+ {id:'sashimi',n:['회·해산물','Raw fish & seafood'],k:['일반음식점 1위','Top restaurant pick'],bg:'#4FB7E8,#A6DCF5',
+  d:['관광객 식음료 지출 1위 업종이에요. 시장에서 직접 고른 생선을 2층 식당에서 바로 회로 먹는 방식이 부산답게 즐기는 법이에요.','The No.1 food spend for visitors. The Busan way: pick a fish downstairs at the market and eat it as sashimi upstairs.'],
+  tip:['시장에서는 무게와 가격을 먼저 확인하고, 상차림비(자릿세)가 따로 있는지 물어보세요.','At markets, confirm weight and price first, and ask whether there\'s a separate table charge.'],
+  r:[['자갈치시장 회센터','Jagalchi Market sashimi hall','중구 남포동','Nampo-dong, Jung-gu','국내 최대 수산시장, 1층에서 고르고 2층에서 먹어요','Korea\'s largest fish market','jagalchi'],
+     ['민락어민활어직판장','Millak Fishermen\'s Market','수영구 민락동','Millak-dong, Suyeong-gu','회를 떠서 광안리 바다 앞에서 즐겨요','Take your sashimi to the Gwangalli shore','gwangalli']]},
+ {id:'streetfood',n:['어묵·씨앗호떡','Fish cake & seed hotteok'],k:['분식·길거리','Street food'],bg:'#7C8CFF,#BFC6FF',
+  d:['부산 어묵은 생선살 함량이 높아 쫄깃해요. 씨앗호떡은 갓 튀긴 호떡을 갈라 해바라기씨·호박씨 같은 견과를 가득 채운 남포동 명물이에요.','Busan fish cakes are rich in fish and bouncy. Seed hotteok, a Nampo-dong icon, is a fried pancake split open and stuffed with sunflower and pumpkin seeds.'],
+  tip:['씨앗호떡은 뜨거우니 종이컵째 들고 한 김 식혀서 드세요.','Seed hotteok is piping hot: hold it by the paper cup and let it cool a moment.'],
+  r:[['BIFF광장 씨앗호떡 거리','BIFF Square seed hotteok stalls','중구 남포동','Nampo-dong, Jung-gu','씨앗호떡 노점이 모인 거리','Where the seed hotteok stalls gather','gukje'],
+     ['부평깡통시장','Bupyeong Kkangtong Market','중구 부평동','Bupyeong-dong, Jung-gu','어묵 골목과 야시장이 유명해요','Famous for its fish-cake alley and night market','gukje'],
+     ['삼진어묵 영도 본점','Samjin Eomuk (Yeongdo)','영도구 봉래동','Bongnae-dong, Yeongdo','오래된 어묵 브랜드의 본점, 체험관도 있어요','Flagship of a long-running fish-cake brand','huinnyeoul']]},
+ {id:'cafe',n:['오션뷰 카페','Ocean-view cafés'],k:['방문 빈도 1위','Most visited'],bg:'#7ED3C7,#C9F0EA',
+  d:['카페 & 베이커리는 관광객이 가장 자주 들르는 식음료 업종이에요. 통창 너머 바다를 보며 쉬어가는 대형 카페가 부산 여행의 한 코스가 됐어요.','Cafés and bakeries are where visitors stop most often. Big cafés with floor-to-ceiling sea views have become a stop in their own right.'],
+  tip:['해 질 녘 1시간 전에 도착하면 자리 잡고 노을까지 볼 수 있어요.','Arrive an hour before sunset to grab a seat and catch the colours.'],
+  r:[['웨이브온 커피','Waveon Coffee','기장군 일광','Ilgwang, Gijang','바다 앞 건축이 멋진 대형 카페','Striking seaside architecture','haedong'],
+     ['피아크','P.ARK','영도구','Yeongdo','영도 바다와 부산항 대교가 보이는 대형 카페','Huge café facing the sea and harbour bridge','taejongdae'],
+     ['흰여울문화마을 카페','Huinnyeoul village cafés','영도구 영선동','Yeongseon-dong, Yeongdo','절벽 위 작은 카페에서 보는 바다','Small cliffside cafés over the sea','huinnyeoul']]}
+];
+const FBY=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+function foodDetail(){
+ const el=$('fdDetail');const f=S.view==='home'&&S.fd&&FBY[S.fd];
+ if(!f){el.hidden=true;lockSync();return}
+ const ko=S.lang==='ko',L2=a=>ko?a[0]:a[1];
+ el.innerHTML=`<div class="dtop"><button class="dback glass" data-fdclose aria-label="${ko?'뒤로':'Back'}">‹</button><span>${ko?'부산에서 꼭 먹을 것':'Must-eats in Busan'}</span></div>
+ <div class="fdhero" style="background:linear-gradient(160deg,${f.bg})"><div><small>${L2(f.k)}</small><h1>${L2(f.n)}</h1></div><img src="img/food/${f.id}.webp" alt=""></div>
+ <div class="qa glass dexp"><h3><i>i</i>${ko?'어떤 음식이에요?':'What is it?'}</h3><p>${L2(f.d)}</p></div>
+ <div class="sec" style="padding-top:18px"><h2>${ko?'부비 추천 맛집':'BU:BI picks'}</h2><small>${f.r.length}${ko?'곳':' places'}</small></div>
+ <div class="rlist">${f.r.map((r,i)=>{const p=byId[r[6]];return `<div class="rs glass"><span class="rk">${i+1}</span><div class="rt"><b>${esc(ko?r[0]:r[1])}</b><small>📍 ${esc(ko?r[2]:r[3])}</small><p>${esc(ko?r[4]:r[5])}</p>${p?`<button class="rgo" data-go="${p.id}"><img src="${img(p)}" alt="">${ko?'근처 관광지':'Nearby'} · ${esc(L(p.n))} ›</button>`:''}</div></div>`}).join('')}</div>
+ <div class="qa dtip"><h3><i>★</i>${ko?'BU:BI 먹팁':'BU:BI tip'}</h3><p>${L2(f.tip)}</p></div>
+ <p class="src">${ko?'영업시간·휴무·가격은 바뀔 수 있으니 방문 전 지도 앱에서 확인해주세요.':'Hours, closing days and prices change: check a map app before you go.'}</p>`;
+ el.hidden=false;el.scrollTop=0;lockSync();
+ if(!RM){play([el],'sheetup',0,0);play(qa('#fdDetail .fdhero,#fdDetail .qa,#fdDetail .rs'),'rise',.06,.035,8);const im=el.querySelector('.fdhero img');if(im){im.classList.add('popin');im.style.setProperty('--d','.18s')}}
+}
+function lockSync(){document.body.classList.toggle('lock',!$('stDetail').hidden||!$('fdDetail').hidden)}
+/* stats detail */
+const ST_KEYS=['rise','top','updown','types','table','spend','food','shop','goods','insight'];
+const DET={
+rise:{t:['가장 크게 늘어난 곳','Fastest growing places'],
+ big:[['+86.9%','국립해양박물관','Maritime Museum'],['+33.0%','범어사','Beomeosa'],['+26.3%','전포카페거리','Jeonpo Café St.']],
+ p:[['증가율 상위권은 대부분 문화·역사 시설이에요. 국립해양박물관은 104,002명에서 194,421명으로 한 해 만에 두 배 가까이 늘었어요.','Most of the fastest risers are culture and history sites. The National Maritime Museum went from 104,002 to 194,421 visitors, almost double in one year.'],
+  ['범어사(+33.0%)와 부산민주공원(+30.3%)은 방문객 수 자체는 크지 않지만 증가 속도가 빨라요. 바다만 보던 여행에서 부산의 이야기를 찾는 여행으로 관심이 옮겨가는 흐름으로 볼 수 있어요.','Beomeosa (+33.0%) and Busan Democracy Park (+30.3%) are small in absolute numbers but growing fast, a sign that visitors are looking beyond the beach for Busan\'s stories.'],
+  ['전포카페거리는 1,593,914명에서 2,013,448명으로, 늘어난 인원(+419,534명)만 놓고 보면 12곳 중 가장 많이 늘었어요.','Jeonpo Café Street rose from 1,593,914 to 2,013,448. By headcount (+419,534) it gained the most of the 12 tracked sites.']],
+ tip:['요즘 뜨는 곳부터 가보고 싶다면 범어사를 코스에 넣어보세요.','Want what\'s trending? Add Beomeosa to your trip.'],go:['beomeosa','dongnae']},
+top:{t:['가장 많이 찾은 곳 TOP 5','Top 5 most visited'],
+ big:[['50.3%','상위 5곳이 차지한 비중','Share of the top 5'],['14.5%','서면 한 곳의 비중','Seomyeon alone']],
+ p:[['2024년 주요 관광지 방문객 62,110,355명 가운데 상위 5곳이 31,230,829명으로 절반을 넘어요.','Of 62,110,355 visits to major sites in 2024, the top five took 31,230,829, more than half.'],
+  ['1위는 서면(9,005,955명)이지만, 해운대해수욕장과 해운대시장을 합치면 11,909,887명으로 해운대 일대가 사실상 가장 붐비는 지역이에요.','Seomyeon ranks first (9,005,955), but Haeundae Beach and Haeundae Market together reach 11,909,887, so the Haeundae area is effectively the busiest.'],
+  ['전체 방문객은 61,691,942명에서 62,110,355명으로 0.7%(+418,413명) 늘었어요. 총량은 비슷하지만 어디로 가는지는 크게 바뀌었어요.','Total visits grew 0.7% (+418,413). The total barely moved, but where people go changed a lot.']],
+ tip:['붐비는 걸 피하고 싶다면 해운대·광안리는 평일 오전이나 해 질 녘을 노려보세요.','To dodge crowds, try Haeundae and Gwangalli on weekday mornings or at sunset.'],go:['haeundae','gwangalli']},
+updown:{t:['늘어난 곳 vs 줄어든 곳','Risers vs fallers'],
+ big:[['+86.9%','최대 증가 · 국립해양박물관','Top riser · Maritime Museum'],['−26.7%','최대 감소 · 흰여울문화마을','Top faller · Huinnyeoul']],
+ p:[['증가 TOP 5는 박물관·사찰·공원·카페거리·전망대로, 문화와 새로운 상권이 이끌었어요.','The top five risers are a museum, a temple, a park, a café street and an observatory: culture and new districts led growth.'],
+  ['감소 TOP 5에는 흰여울문화마을(−26.7%), 태종대(−13.7%) 등 영도와 기장 해안 관광지가 많아요. 흰여울은 382,298명에서 280,038명으로 약 10만 명 줄었어요.','The fallers are mostly coastal spots in Yeongdo and Gijang, such as Huinnyeoul (−26.7%) and Taejongdae (−13.7%). Huinnyeoul lost about 100,000 visitors.'],
+  ['방문객이 줄었다는 건 반대로 지금이 덜 붐빌 때라는 뜻이기도 해요.','Fewer visitors also means these places are calmer right now.']],
+ tip:['영도 바다 절벽 코스로 흰여울과 태종대를 여유롭게 둘러보세요.','Take the Yeongdo Cliffs Route to enjoy Huinnyeoul and Taejongdae without the crowds.'],go:['huinnyeoul','taejongdae']},
+types:{t:['관광 유형별 변화','Change by type'],
+ big:[['+20.7%','문화·역사','Culture & history'],['+12.8%','카페·상권','Cafés & shops'],['−2.1%','전통시장','Traditional markets']],
+ p:[['관광지를 6가지 유형으로 나눠 보면 문화·역사(+20.7%)와 카페·상권(+12.8%)이 크게 늘었어요.','Split into six types, culture & history (+20.7%) and cafés & shops (+12.8%) grew the most.'],
+  ['부산의 대표 이미지인 해양·해변은 +3.1%로 꾸준히 늘었고, 자연·생태도 +1.4%로 소폭 증가했어요.','Sea & beach, Busan\'s signature, grew steadily (+3.1%), and nature edged up (+1.4%).'],
+  ['전통시장(−2.1%)과 체험·복합시설(−0.8%)은 조금 줄었어요. 시장은 여전히 많이 찾지만 성장은 멈춘 상태예요.','Traditional markets (−2.1%) and experience venues (−0.8%) slipped slightly: still busy, but no longer growing.']],
+ tip:['북부 역사 산책 코스로 늘어나는 문화·역사 여행을 즐겨보세요.','Try the North Heritage Walk for the fast-growing culture trend.'],go:['dongnae','geumjeong','beomeosa']},
+table:{t:['주요 관광지 12곳 자세히','12 key sites in detail'],big:[],p:[],tip:['',''],go:['gwangalli','dadaepo','taejongdae']},
+spend:{t:['관광객은 어디에 돈을 쓸까','Where the money goes'],
+ big:[['45.2%','식음료','Food & drink'],['37.3%','대형쇼핑몰','Malls'],['5.3%','숙박 합계','All lodging']],
+ p:[['2024년 관광객 카드 지출을 보면 식음료(45.2%)와 대형쇼핑몰(37.3%)이 82.5%를 차지해요. 부산 여행의 핵심은 먹고 쇼핑하는 것이라는 뜻이에요.','In 2024 card spending, food & drink (45.2%) and malls (37.3%) make up 82.5%: eating and shopping are the core of a Busan trip.'],
+  ['숙박은 호텔 3.0%와 기타숙박 2.3%를 합쳐 5.3%예요. 카드 지출 기준이라 미리 온라인으로 결제한 숙박비는 덜 잡혔을 수 있어요.','Lodging is 5.3% (hotels 3.0% + other 2.3%). Because this is card spending in Busan, stays prepaid online may be under-counted.'],
+  ['레저용품 쇼핑(2.7%)도 따로 잡힐 만큼, 아웃도어·골프 같은 레저 소비도 눈에 띄어요.','Leisure goods (2.7%) show up on their own, so outdoor and golf spending is noticeable too.']],
+ tip:['식비 비중이 가장 크니, 시장 먹거리로 맛과 비용을 둘 다 챙겨보세요.','Food is the biggest spend: markets give you great taste for less.'],go:['jagalchi','gukje']},
+food:{t:['무엇을 먹었을까','What people eat'],big:[['1위','일반음식점','Restaurants'],['방문 빈도 1위','카페 & 베이커리','Cafés & bakeries']],
+ p:[['식음료 지출 1위는 해산물·회·육류를 파는 일반음식점이고, 2위는 돼지국밥·밀면·낙곱새 같은 부산 향토음식이에요.','Restaurants serving seafood, raw fish and meat lead food spending, followed by Busan local dishes like pork soup, milmyeon and nakgopsae.'],
+  ['카페 & 베이커리는 지출 순위로는 3위지만, 방문 빈도는 1위예요. 오션뷰 대형 카페가 여행 코스의 한 정거장이 된 셈이에요.','Cafés & bakeries rank third by spending but first by visit frequency: big ocean-view cafés have become a stop on the itinerary.'],
+  ['포장마차와 맥주 같은 야간 다이닝, 어묵·씨앗호떡 같은 길거리음식도 TOP 5에 들었어요.','Night dining (tent bars, beer) and street food (fish cake, seed hotteok) also made the top five.']],
+ tip:['자갈치시장에서 회를, 국제시장에서 씨앗호떡을 맛보세요.','Have raw fish at Jagalchi and seed hotteok at Gukje Market.'],go:['jagalchi','gukje']},
+shop:{t:['쇼핑몰에선 무엇을 샀을까','Mall shopping'],big:[['1위','해외 명품 & 럭셔리 잡화','Luxury goods'],['2위','K-뷰티 & 헬스','K-beauty']],
+ p:[['대형쇼핑몰 지출 1위는 가방·시계·주얼리 같은 해외 명품이에요. 센텀시티처럼 대형 백화점이 모인 부산의 특징이 드러나요.','Luxury bags, watches and jewellery top mall spending, reflecting Busan\'s cluster of large department stores like Centum City.'],
+  ['2위 K-뷰티, 3위 K-패션, 4위 팝업·K-팝·캐릭터 굿즈로, 한국에서만 살 수 있는 것을 찾는 소비가 이어져요.','K-beauty, K-fashion and pop-up / K-pop goods follow: shoppers are after things they can only get in Korea.'],
+  ['어묵과 바다샌드 같은 프리미엄 로컬 디저트도 6위에 올라 먹거리 기념품으로 인기예요.','Premium local treats like fish cake and Bada sand round out the top six as edible souvenirs.']],
+ tip:['해운대 일정에 센텀시티 쇼핑을 붙이면 동선이 좋아요.','Pair a Haeundae day with shopping at Centum City.'],go:['haeundae']},
+goods:{t:['부산 굿즈는 어디서 살까','Where to buy Busan goods'],big:[['7곳','추천 구매처','Places to shop']],
+ p:[['백화점부터 동네 소품샵까지, 부산 굿즈를 살 수 있는 곳 7곳을 골랐어요.','From department stores to small craft shops, here are seven places for Busan goods.'],
+  ['관광지 안에 있는 숍이 많아서 따로 시간을 내지 않아도 돼요. 블루라인파크의 블루스텝, 감천문화마을 기념품 거리, 흰여울문화마을 소품샵이 대표적이에요.','Many are inside attractions, so no extra trip needed: Blue Step at Blueline Park, Gamcheon\'s souvenir street and Huinnyeoul\'s craft shops.'],
+  ['부산 도시 캐릭터 굿즈는 도시브랜드숍인 BIG shop에서 찾을 수 있어요.','For the city mascot\'s goods, head to BIG shop, Busan\'s city brand store.']],
+ tip:['코스 중간에 들르기 좋은 굿즈 스팟이에요.','Goods stops that fit right into your route.'],go:['blueline','gamcheon','huinnyeoul']},
+insight:{t:['핵심 인사이트 5가지','5 key insights'],big:[['+0.7%','전체 방문객 변화','Total visits']],
+ p:[['1. 기존 관광지의 양극화: 해운대·광안리는 늘었지만 서면·태종대·흰여울은 줄었어요.','1. Old favourites split: Haeundae and Gwangalli grew while Seomyeon, Taejongdae and Huinnyeoul fell.'],
+  ['2. 신흥 상권의 성장: 전포카페거리가 +26.3%로 빠르게 커졌어요.','2. New districts rise: Jeonpo Café Street grew 26.3%.'],
+  ['3. 문화시설 관광 수요 확대: 국립해양박물관이 +86.9%로 가장 크게 늘었어요.','3. Culture draws more: the National Maritime Museum grew 86.9%.'],
+  ['4. 자연 관광지의 꾸준한 인기: 낙동강생태공원 +9.0%, 일광해수욕장 +11.6%.','4. Nature stays popular: Nakdonggang Eco Park +9.0%, Ilgwang Beach +11.6%.'],
+  ['5. 관광 수요의 다변화: 해변 중심에서 상권·문화·자연으로 넓어지고 있어요.','5. Demand diversifies: from beaches to shops, culture and nature.']],
+ tip:['그래서 BU:BI는 바다, 역사, 시장, 마을을 골고루 담은 코스를 추천해요.','That\'s why BU:BI routes mix sea, history, markets and villages.'],go:['haeundae','beomeosa','gamcheon']}
+};
+function stDetail(){
+ const el=$('stDetail');if(!S.st||S.view!=='stats'||!DET[S.st]){el.hidden=true;lockSync();return}
+ const ko=S.lang==='ko',d=DET[S.st],L2=a=>ko?a[0]:a[1];
+ const card=document.querySelector(`#statsBody [data-st="${S.st}"]`);
+ let chart=card?card.innerHTML.replace(/<span class="more">[\s\S]*?<\/span>$/,''):'';
+ let extra='';
+ if(S.st==='table'){const rows=statsView.tbl.map(r=>({n:ko?r[0]:r[1],d:r[3]-r[2],c:+((r[3]-r[2])/r[2]*100).toFixed(1)})).sort((a,b)=>b.d-a.d);
+  extra=`<div class="qa glass"><h3><i>+</i>${ko?'늘어난 인원 순위':'Ranked by headcount change'}</h3>${rows.map(r=>`<div class="pm w"><span>${r.n}</span><span class="ax"><span style="${r.d>=0?`left:50%;width:${r.d/419534*50}%;background:linear-gradient(90deg,#FF7A5C,#FFB5A3)`:`right:50%;width:${-r.d/419534*50}%;background:linear-gradient(270deg,#427EFF,#95CFFF)`}"></span></span><span class="v2">${r.d>=0?'+':'−'}${Math.abs(r.d).toLocaleString()}</span></div>`).join('')}</div>`;
+  d.p=[[`늘어난 인원으로 보면 전포카페거리(+419,534명), 낙동강생태공원(+293,020명), 광안리해수욕장(+292,995명) 순이에요.`,`By headcount, Jeonpo Café Street (+419,534), Nakdonggang Eco Park (+293,020) and Gwangalli Beach (+292,995) gained the most.`],
+   [`가장 많이 줄어든 곳은 해운대시장(−374,829명)과 서면(−228,221명)이에요. 그래도 두 곳 모두 여전히 연 590만 명 이상이 찾는 대형 관광지예요.`,`Haeundae Market (−374,829) and Seomyeon (−228,221) fell the most, yet both still draw over 5.9 million visitors a year.`],
+   [`증가율은 작은 관광지일수록 크게 보이기 쉬워요. 범어사는 +33.0%지만 실제로 늘어난 인원은 3,556명이에요.`,`Small sites show big percentages: Beomeosa is +33.0%, but that's 3,556 more people.`]];
+  d.big=[['+419,534','최대 증가 · 전포카페거리','Top gain · Jeonpo'],['−374,829','최대 감소 · 해운대시장','Top loss · Haeundae Mkt']];d.tip=['광안리는 늘어난 인원 3위, 드론쇼가 있는 주말 밤이 특히 붐벼요.','Gwangalli gained the 3rd most visitors; weekend drone-show nights are busiest.']}
+ const gos=d.go.map(i=>byId[i]).filter(Boolean);
+ el.innerHTML=`<div class="dtop"><button class="dback glass" data-stclose aria-label="${ko?'뒤로':'Back'}">‹</button><span>${ko?'통계 자세히':'Data detail'}</span></div>
+ <h1 class="hl">${esc(L2(d.t))}</h1>
+ ${d.big.length?`<div class="bigs">${d.big.map(b=>`<div class="bg glass"><b class="${b[0].startsWith('−')?'down':''}">${b[0]}</b><small>${ko?b[1]:b[2]}</small></div>`).join('')}</div>`:''}
+ <div class="dchart ${card&&card.classList.contains('darkc')?'darkc':'qa glass'}">${chart}</div>${extra}
+ <div class="qa glass dexp"><h3><i>i</i>${ko?'이렇게 읽어요':'How to read it'}</h3>${d.p.map(x=>`<p>${L2(x)}</p>`).join('')}</div>
+ ${L2(d.tip)?`<div class="qa dtip"><h3><i>★</i>${ko?'BU:BI 여행 팁':'BU:BI tip'}</h3><p>${L2(d.tip)}</p><div class="dgo">${gos.map(p=>`<button class="li" data-go="${p.id}"><img class="av" src="${img(p)}" alt=""><span><b>${esc(L(p.n))}</b><small>${ko?'지도에서 보기':'See on map'}</small></span></button>`).join('')}</div></div>`:''}
+ <p class="src">${t('source')}</p>`;
+ el.hidden=false;el.scrollTop=0;lockSync();
+ if(!RM){play([el],'sheetup',0,0);play(qa('#stDetail .bigs>*,#stDetail .dchart,#stDetail .qa'),'rise',.06,.035,8)}
+}
+
+function render(){
+ document.documentElement.lang=S.lang;
+ $('lk').setAttribute('aria-pressed',S.lang==='ko');$('le').setAttribute('aria-pressed',S.lang==='en');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view));
+ document.querySelectorAll('nav.tab a').forEach(a=>a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ home();cats();pins();sheet();courseView();statsView();
+}
+/* motion */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function splitWords(el,g=0.09){const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);let i=0;
+ ns.forEach(n=>{if(!n.nodeValue.trim())return;const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const sp=document.createElement('span');sp.className='wd';sp.style.setProperty('--d',(i++*g)+'s');sp.textContent=w;f.append(sp)});n.replaceWith(f)});return i}
+function play(els,cls,start,step,max){let k=0;els.forEach(e=>{if(!e)return;e.classList.remove('rise','popin','sheetup');void e.offsetWidth;e.style.setProperty('--d',(start+Math.min(k++,max||12)*step)+'s');e.classList.add(cls)})}
+const qa=(sel)=>[...document.querySelectorAll(sel)];
+function enter(first){if(RM)return;const v=S.view;const fast=v==='home'||v==='course'||v==='stats',g=fast?.045:.09;let t0=fast?.05:.1;
+ qa('#v-'+v+' .hl').forEach(h=>{t0=Math.max(t0,splitWords(h,g)*g+(fast?.08:.2))});
+ if(v==='home'){play(qa('#themeCards>*'),'rise',t0,.05);play(qa('#recBan,#v-home .sec,#week,#foods>*'),'rise',t0+.12,.04,8)}
+ if(v==='map'){play(qa('#cats>.chip'),'popin',.05,.05);play([$('sheet')],'sheetup',.35,0);const m=$('mapin');m.classList.remove('enter');void m.offsetWidth;qa('#mapin .pin').forEach((p,i)=>p.style.setProperty('--d',(.15+i*.035)+'s'));m.classList.add('enter')}
+ if(v==='course'){play(qa('#courseChips>.chip'),'popin',t0-.05,.035);courseEnter(t0+.05)}
+ if(v==='stats'){play(qa('#statsBody>*'),'rise',t0,.04,8)}
+ if(first){const n=$('tab');n.classList.remove('enter');void n.offsetWidth;qa('nav.tab a').forEach((a,i)=>a.style.setProperty('--d',(t0+.45+i*.07)+'s'));$('pill').style.setProperty('--d',(t0+.75)+'s');n.classList.add('enter')}
+}
+function courseEnter(t){if(RM)return;play(qa('#courseBody .rc'),'rise',t,0);play(qa('#courseBody .steps'),'rise',t+.06,0);play(qa('#courseBody .stp,#courseBody .tot,#courseBody .cnotes,#courseBody>button,#courseBody>a'),'rise',t+.14,.035,10)}
+function movePill(){const a=document.querySelector('nav.tab a[aria-current=page]'),p=$('pill');if(!a)return;p.style.width=a.offsetWidth+'px';const nx=a.offsetLeft;if(p._x!==undefined&&p._x!==nx&&!RM){p.classList.remove('jelly');void p.offsetWidth;p.classList.add('jelly')}p._x=nx;p.style.transform=`translateX(${nx}px)`}
+let firstRoute=true;
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){
+ const hv=location.hash.slice(1).split('/'),v=hv[0],wasSt=S.st,pv=S.view;
+ S.view=['home','map','course','stats'].includes(v)?v:'home';S.st=S.view==='stats'&&hv[1]?hv[1]:null;const wasFd=S.fd;S.fd=S.view==='home'&&hv[1]?hv[1]:null;
+ render();
+ if(S.st||S.fd||(wasSt&&S.view==='stats'&&pv==='stats')||(wasFd&&S.view==='home'&&pv==='home')){movePill();firstRoute=false;return}
+ window.scrollTo(0,0);movePill();enter(firstRoute);firstRoute=false;
+ if(S.view==='map')requestAnimationFrame(()=>{setZoom(S.zoom);focus(S.sel,1)});
+}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.st)go('stats');if(e.key==='Escape'&&S.fd)go('home');if(e.key==='Enter'&&e.target.matches&&e.target.matches('#statsBody [data-st]'))e.target.click()});
+$('lk').onclick=()=>{S.lang='ko';save();render()};
+$('le').onclick=()=>{S.lang='en';save();render()};
+$('zin').onclick=()=>animZoom(S.zoom*1.3,null,null,360);
+$('zout').onclick=()=>animZoom(S.zoom/1.3,null,null,360);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');
+ if(a){e.stopPropagation();const id=a.dataset.add;S.my=S.my.includes(id)?S.my.filter(x=>x!==id):[...S.my,id];save();sheet();courseView();return}
+ const rm=e.target.closest('[data-rm]');if(rm){S.my=S.my.filter(x=>x!==rm.dataset.rm);save();courseView();return}
+ const pn=e.target.closest('[data-pin]');if(pn){S.sel=pn.dataset.pin;if(S.view!=='map'){go('map')}else{pins();sheet();focus(S.sel);$('sheet').scrollIntoView({behavior:'smooth',block:'nearest'})}return}
+ const g=e.target.closest('[data-go]');if(g){S.sel=g.dataset.go;S.route=null;go('map');return}
+ const c=e.target.closest('[data-cat]');if(c){S.cat=c.dataset.cat;const f=PV.find(p=>S.cat==='all'||p.c===S.cat);if(f&&S.cat!=='all'&&byId[S.sel].c!==S.cat)S.sel=f.id;cats();pins();sheet();focus(S.sel);return}
+ const cr=e.target.closest('[data-course]');if(cr){S.course=cr.dataset.course;courseView();courseEnter(0);return}
+ if(e.target.closest('#recBan')){S.course=$('recBan').dataset.course;go('course');return}
+ if(e.target.closest('[data-showroute]')){S.route=courseView.steps;S.sel=S.route[0];go('map');return}
+ if(e.target.closest('[data-fdclose]')){if(S._fdPush){S._fdPush=0;history.back()}else go('home');return}
+ const fdc=e.target.closest('[data-food]');if(fdc){S._fdPush=1;location.hash='home/'+fdc.dataset.food;return}
+ if(e.target.closest('[data-stclose]')){if(history.length>1&&S._stPush){S._stPush=0;history.back()}else go('stats');return}
+ const sc=e.target.closest('#statsBody [data-st]');if(sc&&!e.target.closest('a,button,.scroll')){S._stPush=1;location.hash='stats/'+sc.dataset.st;return}
+ const gv=e.target.closest('[data-goview]');if(gv){go(gv.dataset.goview)}
+});
+/* drag to pan with mouse */
+{const v=$('mapv');let d=null;v.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('.pin'))return;d={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};v.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!d)return;v.scrollLeft=d.l-(e.clientX-d.x);v.scrollTop=d.t-(e.clientY-d.y)});
+ addEventListener('pointerup',()=>{d=null;v.classList.remove('drag')});
+ v.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(S.zoom*(e.deltaY<0?1.1:.9))},{passive:false});
+ addEventListener('resize',()=>{movePill();if(S.view==='map')setZoom(S.zoom)});}
+route();
+}
+</script>
+</body>
+</html>
