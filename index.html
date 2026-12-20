@@ -70,7 +70,8 @@ h1.hl em{font-style:normal;color:var(--p)}
 .goods{display:flex;gap:10px;overflow-x:auto;padding:0 20px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.goods::-webkit-scrollbar{display:none}
 .gd{flex:none;width:158px;border-radius:22px;padding:10px 10px 12px;text-align:left;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 8px 20px rgba(66,126,255,.10);scroll-snap-align:start;display:flex;flex-direction:column}
 .gd .gim{height:138px;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.gd .gim img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s}
+.gd .gim img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s;filter:drop-shadow(0 6px 8px rgba(40,60,140,.16))}
+.gd .gim img.ph,.gd .gim img.sq{filter:none}
 .gd:active .gim img{transform:scale(1.06)}
 .gim img.ph,.ghero img.ph{mix-blend-mode:multiply}
 .gim img.sq{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
@@ -545,13 +546,13 @@ const GOODS=[
   w:['해운대 백사장을 달리는 아침, 그 바다가 담긴 티로 같이 어때요?','A morning run on Haeundae sand, in a tee printed with that very beach.']},
  {id:'tee5',c:'tee',p:'gamcheon',bg:GB.w,n:['감천문화마을 티','Gamcheon Culture Village tee'],m:['알록달록 계단식 마을 일러스트','Colourful hillside-village illustration'],
   w:['파스텔 지붕 사이를 오르내리며, 마을을 닮은 티로 같이 어때요?','Climb the pastel stairways in a tee that looks just like the village.']},
- {id:'wind1',c:'wind',p:'taejongdae',ph:1,bg:GB.s,n:['BUSAN 고등어 바람막이 · 화이트','BUSAN mackerel windbreaker · white'],m:['등판에 고등어 BUSAN 로고','Mackerel BUSAN logo on the back'],
+ {id:'wind1',c:'wind',p:'taejongdae',bg:GB.b,n:['BUSAN 고등어 바람막이 · 화이트','BUSAN mackerel windbreaker · white'],m:['등판에 고등어 BUSAN 로고','Mackerel BUSAN logo on the back'],
   w:['절벽 위로 바닷바람이 센 태종대에서 가볍게 걸치기 같이 어때요?','Taejongdae\'s clifftop wind is strong: throw this on and keep walking.']},
- {id:'wind2',c:'wind',p:'oryukdo',ph:1,bg:GB.s,n:['Anywhere Busan 바람막이 · 화이트','Anywhere Busan windbreaker · white'],m:['등판 가득 붓글씨 타이포','Big brush lettering on the back'],
+ {id:'wind2',c:'wind',p:'oryukdo',bg:GB.b,n:['Anywhere Busan 바람막이 · 화이트','Anywhere Busan windbreaker · white'],m:['등판 가득 붓글씨 타이포','Big brush lettering on the back'],
   w:['오륙도 스카이워크 끝, 바다를 등지고 뒤판 레터링이 보이게 한 컷 같이 어때요?','At the end of the Oryukdo Skywalk, turn your back to the camera and show the lettering.']},
- {id:'wind3',c:'wind',p:'dadaepo',ph:1,bg:GB.s,n:['BUSAN 고등어 바람막이 · 블랙','BUSAN mackerel windbreaker · black'],m:['블랙 위에 선명한 블루 로고','Bold blue logo on black'],
+ {id:'wind3',c:'wind',p:'dadaepo',bg:GB.b,n:['BUSAN 고등어 바람막이 · 블랙','BUSAN mackerel windbreaker · black'],m:['블랙 위에 선명한 블루 로고','Bold blue logo on black'],
   w:['해 질 녘 다대포 바람이 차가워질 때, 노을 앞에서 같이 어때요?','When the Dadaepo breeze turns cool at sunset, zip up and watch the sky.']},
- {id:'wind4',c:'wind',p:'blueline',ph:1,bg:GB.s,n:['Anywhere Busan 바람막이 · 블랙','Anywhere Busan windbreaker · black'],m:['화이트 붓글씨가 돋보이는 블랙','White brush lettering on black'],
+ {id:'wind4',c:'wind',p:'blueline',bg:GB.b,n:['Anywhere Busan 바람막이 · 블랙','Anywhere Busan windbreaker · black'],m:['화이트 붓글씨가 돋보이는 블랙','White brush lettering on black'],
   w:['해변열차 창가에 앉아 바다 따라 달리는 날, 같이 어때요?','For a seaside ride on the Haeundae Blueline Park train.']},
  {id:'cap1',c:'cap',p:'jagalchi',ph:1,bg:GB.s,n:['Anywhere Busan 캡 · 고등어','Anywhere Busan cap · mackerel'],m:['동백꽃 자수, 옆면에 작은 고등어','Camellia embroidery, a small mackerel on the side'],
   w:['고등어가 가득한 자갈치 시장 구경에, 옆면 고등어 자수 캡 같이 어때요?','Browsing the fish at Jagalchi? The little mackerel on the side fits right in.']},
